@@ -338,5 +338,128 @@ QUESTIONS.push(
     explanation: "Hybrid = semantic (vector) + keyword retrieval, merged and ordered by a fusion ranker — the reason it handles domain vocabulary better than vector-only search.",
     source: "Trailhead: Understanding Search Index Types in Data 360 (Hybrid Search Index)",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
+  },
+  {
+    id: "d360w",
+    category: "data-360",
+    type: "single",
+    question: "A knowledge article was just published, but the agent still cannot find it. What should be checked first?",
+    options: [
+      { text: "Whether the Data Library or search index has refreshed", correct: true, why: "Correct. Indexes reflect content as of the last refresh." },
+      { text: "Whether the article's author edited it recently", correct: false, why: "Incorrect. Authorship doesn't control agent visibility." },
+      { text: "Whether the agent's guardrails block new articles", correct: false, why: "Incorrect. Guardrails don't filter by publication date." },
+      { text: "Whether the article exceeds the chunk character limit", correct: false, why: "Incorrect. Chunking handles long content automatically." }
+    ],
+    explanation: "Retrieval sees content as of the last sync or index refresh. Newly published material appears only after the Data Library or search index refreshes.",
+    source: "Trailhead: Upgrade AI with Real-World Data",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data"
+  },
+  {
+    id: "d360x",
+    category: "data-360",
+    type: "single",
+    question: "Users ask questions in natural, varied phrasing without exact keywords. Which search index type fits best?",
+    options: [
+      { text: "A vector (semantic) index that matches by meaning", correct: true, why: "Correct. Semantic indexes match meaning, not exact terms." },
+      { text: "A keyword index that matches exact terms only", correct: false, why: "Incorrect. Keyword search misses varied phrasing." },
+      { text: "No index, since the model queries raw tables directly", correct: false, why: "Incorrect. RAG retrieval runs through search indexes." },
+      { text: "A hybrid index with keyword matching disabled", correct: false, why: "Incorrect. That configuration isn't how hybrid indexes work." }
+    ],
+    explanation: "Vector (semantic) indexes use embeddings to match meaning, so conversational phrasing and synonyms retrieve relevant content that keyword search would miss.",
+    source: "Trailhead: Get to Know Search Index Types in Data 360",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
+  },
+  {
+    id: "d360y",
+    category: "data-360",
+    type: "single",
+    question: "After a retriever returns relevant chunks, what does the model do with them?",
+    options: [
+      { text: "Uses them as grounding context to generate the answer", correct: true, why: "Correct. Retrieved chunks become the grounding context." },
+      { text: "Returns them verbatim to the user as search results", correct: false, why: "Incorrect. The model synthesizes an answer from them." },
+      { text: "Ignores them and answers from model training data", correct: false, why: "Incorrect. That would defeat the purpose of retrieval." },
+      { text: "Stores them permanently in the agent's long-term memory", correct: false, why: "Incorrect. Chunks ground the current response, not memory." }
+    ],
+    explanation: "In RAG, retrieved chunks are injected into the prompt as context, and the model grounds its generated answer in that authoritative content.",
+    source: "Trailhead: Augment Prompts with Relevant Knowledge",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
+  },
+  {
+    id: "d360z",
+    category: "data-360",
+    type: "multi",
+    question: "Which of the following are characteristics of a vector (semantic) search index? (Select all that apply)",
+    options: [
+      { text: "Matches meaning rather than exact keyword strings", correct: true, why: "Correct. Semantic matching is based on meaning." },
+      { text: "Relies on embeddings generated from the content", correct: true, why: "Correct. Embeddings power vector similarity search." },
+      { text: "Handles synonyms and varied phrasing well", correct: true, why: "Correct. Meaning-based matching covers phrasing variance." },
+      { text: "Requires queries to contain exact indexed terms", correct: false, why: "Incorrect. That describes keyword, not vector, search." },
+      { text: "Ranks results purely by document recency", correct: false, why: "Incorrect. Recency weighting is a separate feature." },
+      { text: "Returns raw HTML exactly as stored in the source", correct: false, why: "Incorrect. Indexes store processed, chunked content." },
+      { text: "Replaces the need to chunk content at all", correct: false, why: "Incorrect. Content is chunked before embedding." }
+    ],
+    explanation: "Vector indexes embed content and queries into semantic space for meaning-based matching. Chunking is still required, and recency or keyword behavior belongs to other index features.",
+    source: "Trailhead: Get to Know Search Index Types in Data 360",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
+  },
+  {
+    id: "d360aa",
+    category: "data-360",
+    type: "single",
+    question: "Source documents change after a search index is built. What keeps retrieval results current?",
+    options: [
+      { text: "Refreshing or rebuilding the index with new content", correct: true, why: "Correct. Refreshes propagate source changes into the index." },
+      { text: "Deleting and recreating the retriever in prompts", correct: false, why: "Incorrect. Recreating retrievers doesn't refresh content." },
+      { text: "Asking the model to re-embed documents on demand", correct: false, why: "Incorrect. Embeddings are produced at index build time." },
+      { text: "Nothing, because indexes are static once created", correct: false, why: "Incorrect. Indexes can be refreshed as sources change." }
+    ],
+    explanation: "An index reflects content as of its build or last refresh. Ongoing relevance requires refreshing or rebuilding the index as source documents change.",
+    source: "Trailhead: Create a Search Index, Retriever, and Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/create-a-search-index-retriever-and-prompt-template"
+  },
+  {
+    id: "d360ab",
+    category: "data-360",
+    type: "single",
+    question: "How does grounding an agent in Data 360 content reduce hallucinated answers?",
+    options: [
+      { text: "The model answers from retrieved authoritative chunks", correct: true, why: "Correct. Grounding anchors answers in real source content." },
+      { text: "It refuses every question outside the indexed content", correct: false, why: "Incorrect. Grounding informs answers; it isn't a refusal rule." },
+      { text: "It fine-tunes the model nightly on the new content", correct: false, why: "Incorrect. RAG retrieves content; it doesn't retrain models." },
+      { text: "It converts hallucinations into shorter responses", correct: false, why: "Incorrect. Response length is unrelated to hallucination." }
+    ],
+    explanation: "Retrieval gives the model authoritative source text to ground its answers in, which greatly reduces fabrication, though testing and monitoring remain important.",
+    source: "Trailhead: Augment Prompts with Relevant Knowledge",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
+  },
+  {
+    id: "d360ac",
+    category: "data-360",
+    type: "single",
+    question: "When an agent retrieves data through Data Cloud, what ensures users only see content they are allowed to access?",
+    options: [
+      { text: "Data access enforcement respects the user's permissions", correct: true, why: "Correct. Trusted agents enforce data access at runtime." },
+      { text: "The retriever returns everything and the UI hides it", correct: false, why: "Incorrect. Hiding in the UI is not access enforcement." },
+      { text: "Admins must filter results manually in every prompt", correct: false, why: "Incorrect. Enforcement is built in, not manual per prompt." },
+      { text: "Access is granted once the index is published", correct: false, why: "Incorrect. Publishing doesn't override user permissions." }
+    ],
+    explanation: "Data Cloud-powered agents enforce sharing and security so grounded answers respect each user's data access, which is the core of trusted agents.",
+    source: "Trailhead: Enable Trusted Agents with Data Cloud",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
+  },
+  {
+    id: "d360ad",
+    category: "data-360",
+    type: "single",
+    question: "Why is it useful for chunks to retain metadata such as source and title?",
+    options: [
+      { text: "It supports citations and traceability back to sources", correct: true, why: "Correct. Metadata lets answers cite and admins trace content." },
+      { text: "It increases the embedding dimensionality of chunks", correct: false, why: "Incorrect. Metadata doesn't change embedding dimensions." },
+      { text: "It removes the need for a chunking strategy", correct: false, why: "Incorrect. Chunking is still required regardless of metadata." },
+      { text: "It speeds up keyword search indexing only", correct: false, why: "Incorrect. Metadata serves traceability, not just indexing." }
+    ],
+    explanation: "Metadata such as source and title on chunks lets agent answers cite their origins and lets admins trace retrieved content back to the original documents.",
+    source: "Trailhead: Discover RAG Best Practices",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/discover-rag-best-practices"
   }
 );

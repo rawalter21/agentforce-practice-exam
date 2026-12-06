@@ -12,8 +12,8 @@ QUESTIONS.push(
       { text: "Queues and assignment rules, which route records to the right team members", correct: false, why: "Incorrect. These are record-routing constructs, unrelated to agent structure." }
     ],
     explanation: "Agent configuration centers on topics (what kinds of requests the agent handles) and actions (what it can execute — flows, Apex, prompt templates), plus instructions, scope, and guardrails.",
-    source: "Exam guide: AI Agents (35%) — 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'; Agentforce overview",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa2",
@@ -27,7 +27,7 @@ QUESTIONS.push(
       { text: "The LLM provider's context, since the provider generates the agent's responses", correct: false, why: "Incorrect. External LLMs never touch your data model; grounding is Salesforce-side." }
     ],
     explanation: "Agent actions enforce the executing user's permissions, field-level security, and sharing rules (secure data retrieval). Customers remain responsible for least-privilege configuration of the agent user.",
-    source: "Exam guide: 'Explain the security context in which the agent is actually running, and how it impacts agent action execution'; Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model",
     sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
@@ -46,7 +46,7 @@ QUESTIONS.push(
       { text: "A second LLM fine-tuned specifically to serve as an action", correct: false, why: "Incorrect. Actions are configured components, not fine-tuned models." }
     ],
     explanation: "Standard actions (CRUD, etc.) plus custom actions built from Flows, Apex, or prompt templates make up the agent action catalog.",
-    source: "Exam guide: 'standard Agent actions, and custom Agent actions'; Trailhead: Agent Actions — Enhance Your Prompt Skills Today",
+    source: "Trailhead: Agent Actions — Enhance Your Prompt Skills Today",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/bring-your-prompt-to-life-with-agent-actions"
   },
   {
@@ -61,8 +61,8 @@ QUESTIONS.push(
       { text: "Sharing rules that must be bypassed for the agent to be useful publicly", correct: false, why: "Incorrect. Sharing enforcement is a core platform guarantee that cannot be bypassed." }
     ],
     explanation: "The security context objective covers exactly this: understand who/what the agent runs as (including guest users) and constrain permissions so actions never expose data beyond that identity's access.",
-    source: "Exam guide: 'Explain the security context in which the agent is actually running, and how it impacts agent action execution'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa5",
@@ -76,7 +76,7 @@ QUESTIONS.push(
       { text: "Deploying prompt templates and agents from sandbox to production orgs", correct: false, why: "Incorrect. Deployment uses change sets or DevOps tools, not Testing Center." }
     ],
     explanation: "Agentforce Testing Center is the tool for testing agents — creating simulated conversations and evaluating whether the agent behaves as expected before going live.",
-    source: "Exam guide: 'test an agent in Agentforce Testing Center'; Salesforce AI certification skills overview",
+    source: "Trailhead: Agentforce Agent Testing — Trust Your Agents",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
   },
   {
@@ -91,7 +91,7 @@ QUESTIONS.push(
       { text: "Increasing the agent's temperature setting to force more careful behavior", correct: false, why: "Incorrect. Temperature is not an Agentforce control and wouldn't create deterministic routing." }
     ],
     explanation: "Hybrid reasoning: Agent Script gives you deterministic mechanisms — if/then conditions, filters, variables, transitions — while the Atlas engine handles natural-language reasoning. Canvas view and Script View edit the same underlying script.",
-    source: "Exam guide: 'hybrid reasoning... Agent Script functions in Canvas and Script View'; 'manage deterministic behavior using filters, variables, and template expressions'",
+    source: "Trailhead: Agentforce Specialist Certification Maintenance (Summer '26)",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-26/maintain-your-agentforce-specialist-certification-for-summer-26"
   },
   {
@@ -106,8 +106,8 @@ QUESTIONS.push(
       { text: "When the agent needs additional topics added to its configuration", correct: false, why: "Incorrect. Topic configuration happens in Agentforce Builder, not via API." }
     ],
     explanation: "The exam objective 'identify when it's appropriate to use Agent API' points to programmatic access: connecting agents to external apps, systems, or channels beyond the standard offerings.",
-    source: "Exam guide: AI Agents section — 'Given a scenario, identify when it's appropriate to use Agent API'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
   },
   {
     id: "aa8",
@@ -125,8 +125,8 @@ QUESTIONS.push(
       { text: "An internal debug console used only by Salesforce support staff", correct: false, why: "Incorrect. That's a support tool, not a customer interaction channel." }
     ],
     explanation: "Channels include digital experience (Experience Cloud), Slack, email, voice, and the Agent API for external apps — the exam asks you to explain connecting agents to each.",
-    source: "Exam guide: 'Explain the process for connecting agents to various channels such as digital experience, email, voice, and Slack'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa9",
@@ -140,7 +140,7 @@ QUESTIONS.push(
       { text: "It replaces the need for topics and actions in the agent's configuration", correct: false, why: "Incorrect. Data Libraries ground knowledge; topics/actions still structure the agent." }
     ],
     explanation: "Adding a Data Library (Knowledge, files, or web search) automatically provisions chunking, indexing, and a retriever, enabling RAG-grounded, more accurate responses.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; exam guide Data 360 section",
+    source: "Trailhead: Retrieval Augmented Generation: Quick Look",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
   {
@@ -170,8 +170,8 @@ QUESTIONS.push(
       { text: "A Personal Seller Agent, since it is a sales-concierge for internal reps", correct: false, why: "Incorrect. PSAs are a customer-facing sales offering, not an internal tool." }
     ],
     explanation: "Employee agents are for internal-facing work (sales coaching, internal research); Service agents handle customer interactions. Choosing correctly matters for licensing, channels, and security context.",
-    source: "Exam guide: 'Given a scenario, identify when to use an Employee or Service agent'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa12",
@@ -203,8 +203,8 @@ QUESTIONS.push(
       { text: "SOQL Federation, which queries data across connected orgs directly", correct: false, why: "Incorrect. Not a real protocol; SOQL queries data, it doesn't delegate agent work." }
     ],
     explanation: "Multi-agent interoperability: MCP connects agents to tools/data; A2A lets agents delegate to other reasoning agents — even across organizations and vendors.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce interoperability documentation",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
   },
   {
     id: "aa14",
@@ -218,8 +218,8 @@ QUESTIONS.push(
       { text: "It enforces the org's password and login policy for agent users", correct: false, why: "Incorrect. Unrelated to identity management entirely." }
     ],
     explanation: "The Atlas reasoning engine understands requests, plans, invokes relevant actions, and reflects on outcomes — the core of how an Agentforce agent works.",
-    source: "Exam guide: 'Explain how an agent works'; Trailhead: Review AI Agents",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa15",
@@ -233,7 +233,7 @@ QUESTIONS.push(
       { text: "The Testing Center was blocking production actions during the run", correct: false, why: "Incorrect. Testing Center is a separate sandbox surface, not involved here." }
     ],
     explanation: "A classic exam scenario: the agent respects the running user's permissions and sharing rules, so an admin-only flow that works for the builder can fail for end users through the agent.",
-    source: "Exam guide: security context objective; Trailhead: Agent Behavior Troubleshooting",
+    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
   {
@@ -248,8 +248,8 @@ QUESTIONS.push(
       { text: "A higher-priority topic that captures billing requests before others", correct: false, why: "Incorrect. Topic priority influences classification, not hard availability conditions." }
     ],
     explanation: "The exam objectives call out managing deterministic behavior with filters, variables, and template expressions — use these for hard rules instead of hoping the LLM follows prose.",
-    source: "Exam guide: 'manage deterministic behavior for the agent using mechanisms like filters, variables, and template expressions'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa17",
@@ -344,8 +344,8 @@ QUESTIONS.push(
       { text: "There is no meaningful difference; the two terms are interchangeable", correct: false, why: "Incorrect. They are distinct building blocks with distinct roles." }
     ],
     explanation: "Agent composition: topics (scope/classification of work + instructions) contain actions (flows, Apex, prompt templates, standard actions) that do the executable work.",
-    source: "Exam guide: 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   },
   {
     id: "aa23",
@@ -406,5 +406,128 @@ QUESTIONS.push(
     explanation: "Agent Script offers Canvas View (visual) and Script View (code-like). Editing either updates the same agent logic, so you can switch views freely mid-work.",
     source: "Agentforce documentation on Agent Script views",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html"
+  },
+  {
+    id: "aa27",
+    category: "ai-agents",
+    type: "single",
+    question: "A sales team wants to start AI-drafted prospect outreach quickly. What is the fastest Salesforce-provided starting point?",
+    options: [
+      { text: "The Agentforce SDR, a prebuilt agent that can be customized", correct: true, why: "Correct. Agentforce SDR ships ready to customize for outreach." },
+      { text: "A custom agent built from scratch in Agent Builder", correct: false, why: "Incorrect. Building from scratch is slower than customizing SDR." },
+      { text: "A third-party AppExchange app requiring no Salesforce setup", correct: false, why: "Incorrect. Nothing arrives without Salesforce configuration." },
+      { text: "A Flow that emails each lead a static template", correct: false, why: "Incorrect. That lacks AI drafting and agent reasoning." }
+    ],
+    explanation: "Agentforce SDR is a prebuilt sales development agent. Admins customize its outreach rather than building an agent from scratch when speed matters.",
+    source: "Trailhead: Customizing Agentforce SDR",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-sdr-setup-and-customization/customize-agentforce-sdr"
+  },
+  {
+    id: "aa28",
+    category: "ai-agents",
+    type: "single",
+    question: "One agent has several subagents that share the same company context. Where should the shared context live?",
+    options: [
+      { text: "In the agent's global instructions, with specifics left to each subagent", correct: true, why: "Correct. Global instructions apply everywhere; subagents stay focused." },
+      { text: "Duplicated into every subagent's instructions to be safe", correct: false, why: "Incorrect. Duplication causes drift and maintenance overhead." },
+      { text: "In each topic's classification description", correct: false, why: "Incorrect. Classification descriptions route requests, not context." },
+      { text: "In the guardrails attached to the agent", correct: false, why: "Incorrect. Guardrails constrain behavior; they don't carry context." }
+    ],
+    explanation: "Put shared context in the agent's global instructions so every subagent inherits it, and keep role-specific details inside each subagent's own instructions.",
+    source: "Trailhead: Cert Prep - Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
+  },
+  {
+    id: "aa29",
+    category: "ai-agents",
+    type: "single",
+    question: "In Agent Builder, a newly created action does not appear as an option for the agent. What should be checked first?",
+    options: [
+      { text: "That the action is bound to a topic the agent uses", correct: true, why: "Correct. Actions must be added to a topic before agents can use them." },
+      { text: "That the requesting user holds a valid license", correct: false, why: "Incorrect. Licensing doesn't control action visibility in Builder." },
+      { text: "That the action was renamed since it was created", correct: false, why: "Incorrect. Renaming doesn't remove an action from selection." },
+      { text: "That the org has Flex Credits remaining", correct: false, why: "Incorrect. Credits affect usage, not action availability." }
+    ],
+    explanation: "An action must be bound to a topic included in the agent before the agent can select and invoke it, so check the topic's action bindings first.",
+    source: "Trailhead: Cert Prep - Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
+  },
+  {
+    id: "aa30",
+    category: "ai-agents",
+    type: "multi",
+    question: "Which of the following are true of subagents within a single Agentforce agent? (Select all that apply)",
+    options: [
+      { text: "They receive focused instructions for a specific role or task", correct: true, why: "Correct. Subagents specialize through their own instructions." },
+      { text: "The parent agent delegates work based on their descriptions", correct: true, why: "Correct. Delegation is guided by subagent descriptions." },
+      { text: "They help break complex multi-step work into manageable parts", correct: true, why: "Correct. Subagents decompose complex tasks for the orchestrator." },
+      { text: "They run as separate agents with their own usage billing", correct: false, why: "Incorrect. Subagents are internal to one agent, not separate agents." },
+      { text: "They replace topics and their classification descriptions", correct: false, why: "Incorrect. Topics and subagents serve different roles." },
+      { text: "They operate outside the agent's guardrails and instructions", correct: false, why: "Incorrect. Subagents remain governed by the agent." },
+      { text: "They require a separate A2A connection to communicate", correct: false, why: "Incorrect. A2A is for external agents, not internal subagents." }
+    ],
+    explanation: "Subagents are internal specialists coordinated by the parent agent. They share the agent's governance and don't need A2A, which exists for external agent-to-agent delegation.",
+    source: "Trailhead: Cert Prep - Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
+  },
+  {
+    id: "aa31",
+    category: "ai-agents",
+    type: "single",
+    question: "Which scenario is the Employee Agent type designed for?",
+    options: [
+      { text: "Internal employees asking HR, IT, or onboarding questions", correct: true, why: "Correct. Employee Agents serve internal self-service scenarios." },
+      { text: "Guest customers browsing an Experience Cloud site", correct: false, why: "Incorrect. Guest scenarios use customer-facing agent types." },
+      { text: "Backend batch jobs that update records on a schedule", correct: false, why: "Incorrect. Scheduled jobs aren't conversational agent use cases." },
+      { text: "External partners integrating through the Agent API", correct: false, why: "Incorrect. API integrations aren't the Employee Agent scenario." }
+    ],
+    explanation: "Employee Agents are designed for internal employee self-service, such as HR, IT, and onboarding questions, acting for the logged-in employee.",
+    source: "Trailhead: Get Up to Date on Agentforce Concepts",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
+  },
+  {
+    id: "aa32",
+    category: "ai-agents",
+    type: "single",
+    question: "Mid-conversation, a customer explicitly asks to speak with a person. What should the agent do?",
+    options: [
+      { text: "Escalate to a human agent, passing along the conversation context", correct: true, why: "Correct. Handoff with context is the designed collaboration path." },
+      { text: "Keep retrying until the customer accepts an automated answer", correct: false, why: "Incorrect. Trapping users defeats the human-agent collaboration." },
+      { text: "End the conversation and log a case for later follow-up", correct: false, why: "Incorrect. That abandons the live conversation unnecessarily." },
+      { text: "Apologize and repeat the last automated response verbatim", correct: false, why: "Incorrect. Repeating an answer ignores the explicit request." }
+    ],
+    explanation: "Agentforce is designed for human and agent collaboration. When a person is requested, the agent should hand off to a human with the conversation context rather than block the user.",
+    source: "Salesforce: How Agentforce Works",
+    sourceUrl: "https://www.salesforce.com/agentforce/how-it-works/"
+  },
+  {
+    id: "aa33",
+    category: "ai-agents",
+    type: "single",
+    question: "Users complain that the agent forgets details mentioned early in a long conversation. What supports multi-turn continuity?",
+    options: [
+      { text: "The reasoning engine carries conversation context across turns", correct: true, why: "Correct. Context carrying is what enables multi-turn flow." },
+      { text: "Users must restate every earlier detail in each message", correct: false, why: "Incorrect. That is a workaround, not the designed mechanism." },
+      { text: "Each turn must be started as a brand-new conversation", correct: false, why: "Incorrect. New conversations discard context entirely." },
+      { text: "The agent must re-index all data on every message", correct: false, why: "Incorrect. Re-indexing is unrelated to conversation memory." }
+    ],
+    explanation: "The Atlas reasoning engine maintains conversation context across turns so the agent can reference earlier parts of the dialogue; persistent context loss is a troubleshooting signal.",
+    source: "Trailhead: Resolving Routing, Action, and Prompting Issues",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
+  },
+  {
+    id: "aa34",
+    category: "ai-agents",
+    type: "single",
+    question: "A user's request involves both a billing question and a technical issue. How does the agent handle it?",
+    options: [
+      { text: "It can route across topics, coordinating the needed actions", correct: true, why: "Correct. Agents coordinate across topics within one conversation." },
+      { text: "It must reject the request until the user splits it in two", correct: false, why: "Incorrect. Splitting requests is not required of users." },
+      { text: "It answers only the topic with the strongest classification", correct: false, why: "Incorrect. That would silently drop half the request." },
+      { text: "It requires an admin to merge the two topics into one", correct: false, why: "Incorrect. Topic merging is not needed for mixed requests." }
+    ],
+    explanation: "Agents classify requests and can coordinate across topics and subagents within a single conversation, so mixed billing and technical requests don't require admins to merge topics.",
+    source: "Trailhead: Cert Prep - Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
   }
 );

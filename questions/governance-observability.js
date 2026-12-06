@@ -329,5 +329,132 @@ QUESTIONS.push(
     explanation: "Knowledge retrieval score is a quality metric showing how effectively the agent finds and uses relevant knowledge to ground its answers — low scores point to knowledge gaps.",
     source: "Agentforce observability and quality metrics documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-analytics.html"
+  },
+  {
+    id: "gov22",
+    category: "governance-observability",
+    type: "single",
+    question: "Which metric shows how often the agent hands conversations off to human agents?",
+    options: [
+      { text: "The escalation or handoff rate across conversations", correct: true, why: "Correct. Handoff rate measures human escalation frequency." },
+      { text: "The number of knowledge articles linked to topics", correct: false, why: "Incorrect. Article counts don't measure escalations." },
+      { text: "The average length of the agent's responses", correct: false, why: "Incorrect. Response length is unrelated to handoffs." },
+      { text: "The total storage used by conversation transcripts", correct: false, why: "Incorrect. Storage usage isn't an escalation metric." }
+    ],
+    explanation: "The escalation (handoff) rate measures how often the agent routes conversations to humans, a key signal for containment and agent quality.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov23",
+    category: "governance-observability",
+    type: "single",
+    question: "What is Salesforce's policy regarding customer data and foundation model training?",
+    options: [
+      { text: "Customer data is not used to train the foundation models", correct: true, why: "Correct. Customer data is excluded from model training." },
+      { text: "Customer data improves models unless admins opt out", correct: false, why: "Incorrect. There is no opt-out because training use doesn't exist." },
+      { text: "Only masked data may be used for model training", correct: false, why: "Incorrect. Masking protects prompts; training use is excluded." },
+      { text: "Training use depends on the org's Flex Credit tier", correct: false, why: "Incorrect. Consumption tiers don't change data policy." }
+    ],
+    explanation: "Under the Einstein Trust Layer and Salesforce's data commitments, customer data is not used to train foundation models.",
+    source: "Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
+  },
+  {
+    id: "gov24",
+    category: "governance-observability",
+    type: "single",
+    question: "In Agentforce Analytics, what does the acceptance rate metric indicate?",
+    options: [
+      { text: "How often users accept or act on the agent's suggestions", correct: true, why: "Correct. Acceptance rate reflects user trust in outputs." },
+      { text: "How often the underlying model accepts incoming prompts", correct: false, why: "Incorrect. Models don't have an acceptance rate metric." },
+      { text: "The percentage of users who install the agent app", correct: false, why: "Incorrect. That describes adoption, not acceptance." },
+      { text: "How many actions the planner selects per conversation", correct: false, why: "Incorrect. Planner selections aren't user acceptance." }
+    ],
+    explanation: "Acceptance rate reflects how often users accept or act on the agent's outputs, a signal of trust in what the agent produces.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov25",
+    category: "governance-observability",
+    type: "multi",
+    question: "Which of the following support responsible AI governance in Agentforce? (Select all that apply)",
+    options: [
+      { text: "The generative AI audit trail records AI activity", correct: true, why: "Correct. Audit trails provide accountability records." },
+      { text: "The Einstein Trust Layer applies security and masking", correct: true, why: "Correct. The Trust Layer protects data in the prompt lifecycle." },
+      { text: "Topic scope and guardrails constrain agent behavior", correct: true, why: "Correct. Scope and guardrails limit what agents do." },
+      { text: "User feedback highlights conversations that need review", correct: true, why: "Correct. Feedback surfaces problems for improvement." },
+      { text: "Foundation models retrain automatically on org data", correct: false, why: "Incorrect. Customer data is never used for training." },
+      { text: "Audit logs can be disabled to reduce storage costs", correct: false, why: "Incorrect. Auditability is a governance requirement." },
+      { text: "Guardrails are optional and off by default in production", correct: false, why: "Incorrect. Guardrails are a core safety mechanism." },
+      { text: "Customer data is shared across all Salesforce tenants", correct: false, why: "Incorrect. Tenant isolation is fundamental." }
+    ],
+    explanation: "Governance combines auditability, Trust Layer protections, behavioral guardrails, and feedback loops. It never involves cross-tenant data sharing or automatic retraining on customer data.",
+    source: "Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
+  },
+  {
+    id: "gov26",
+    category: "governance-observability",
+    type: "single",
+    question: "Users repeatedly down-vote the agent's answers on one topic. What is the recommended response?",
+    options: [
+      { text: "Review those conversations, then refine topic instructions", correct: true, why: "Correct. Feedback drives targeted review and refinement." },
+      { text: "Disable the topic so users stop submitting feedback", correct: false, why: "Incorrect. Hiding the topic hides the problem, not fixes it." },
+      { text: "Ignore feedback because thumbs don't affect the model", correct: false, why: "Incorrect. Feedback is a core improvement signal." },
+      { text: "Replace the topic with a static FAQ page immediately", correct: false, why: "Incorrect. That abandons the agent instead of improving it." }
+    ],
+    explanation: "Negative feedback is a signal, not noise: review the flagged conversations, identify the gap, and improve instructions or grounding as part of the closed improvement loop.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov27",
+    category: "governance-observability",
+    type: "single",
+    question: "An admin updates a prompt template in production. What should monitoring focus on afterward?",
+    options: [
+      { text: "Quality metrics for the affected topic before and after", correct: true, why: "Correct. Compare metrics around the change window." },
+      { text: "Only the number of users who opened the template", correct: false, why: "Incorrect. Template views don't measure answer quality." },
+      { text: "Storage growth caused by the template edit", correct: false, why: "Incorrect. Storage isn't affected meaningfully by edits." },
+      { text: "Nothing, because template changes don't affect outcomes", correct: false, why: "Incorrect. Template changes directly shape answers." }
+    ],
+    explanation: "After a production change, compare pre- and post-change metrics (resolution, feedback, retrieval quality) for the affected scope to confirm the update helped.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov28",
+    category: "governance-observability",
+    type: "single",
+    question: "What ensures an agent's grounded answers respect each user's data access?",
+    options: [
+      { text: "Data access enforcement applies sharing rules at runtime", correct: true, why: "Correct. Enforcement happens when data is retrieved." },
+      { text: "The LLM is instructed to hide restricted records", correct: false, why: "Incorrect. Instructions can't enforce access control." },
+      { text: "Admins pre-approve every answer before delivery", correct: false, why: "Incorrect. Pre-approval doesn't scale to conversations." },
+      { text: "Grounding bypasses sharing rules for speed", correct: false, why: "Incorrect. Speed never overrides access enforcement." }
+    ],
+    explanation: "Trusted-agent grounding enforces the user's permissions and sharing rules when retrieving data, so answers never exceed what the user is allowed to see.",
+    source: "Trailhead: Enable Trusted Agents with Data Cloud",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
+  },
+  {
+    id: "gov29",
+    category: "governance-observability",
+    type: "multi",
+    question: "Which of the following describe how user feedback improves an agent over time? (Select all that apply)",
+    options: [
+      { text: "Flagged conversations reveal where answers fall short", correct: true, why: "Correct. Feedback pinpoints weak conversations." },
+      { text: "Recurring gaps guide updates to instructions and grounding", correct: true, why: "Correct. Patterns in feedback drive targeted fixes." },
+      { text: "Failed utterances can become new cases in the test suite", correct: true, why: "Correct. Failures feed regression coverage." },
+      { text: "Feedback automatically rewrites the foundation model", correct: false, why: "Incorrect. Models are not rewritten from feedback." },
+      { text: "Feedback lets the agent bypass its configured guardrails", correct: false, why: "Incorrect. Guardrails are not influenced by feedback." },
+      { text: "Positive feedback deletes the underlying conversation", correct: false, why: "Incorrect. Ratings don't delete conversation data." },
+      { text: "Feedback changes other users' permissions automatically", correct: false, why: "Incorrect. Feedback never alters permissions." }
+    ],
+    explanation: "Feedback feeds a closed improvement loop: review flagged conversations, refine instructions and grounding, and add failures to test suites. It never modifies models, guardrails, or permissions automatically.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   }
 );

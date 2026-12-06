@@ -255,8 +255,8 @@ QUESTIONS.push(
       { text: "Disable the Einstein Trust Layer so model selection is unrestricted", correct: false, why: "Incorrect. The Trust Layer provides protections — disabling it would weaken policy." }
     ],
     explanation: "Model access management is an exam objective: admins control which LLMs the org can use (including choosing Salesforce-hosted models inside the trust boundary vs external providers).",
-    source: "Exam guide: 'Explain how to manage and prevent specific models from being accessed'",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Study Up on Prompt Engineering",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
   },
   {
     id: "pe17",
@@ -396,5 +396,129 @@ QUESTIONS.push(
     explanation: "Sprawling instructions are better moved into prompt templates invoked as actions, keeping agent instructions concise while detailed logic stays reusable and testable.",
     source: "Agentforce documentation on agent instructions and prompt templates",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-builder-agent-instructions.html"
+  },
+  {
+    id: "pe26",
+    category: "prompt-engineering",
+    type: "single",
+    question: "A prompt template's merge field is empty for some records and the agent's answers become confusing. What is the recommended handling?",
+    options: [
+      { text: "Instruct the template to skip or adapt when fields are blank", correct: true, why: "Correct. Templates should explicitly handle missing grounded data." },
+      { text: "Remove the merge field so no empty values can appear", correct: false, why: "Incorrect. Removing grounding loses useful data for other records." },
+      { text: "Require every record to populate the field before saving", correct: false, why: "Incorrect. That shifts the burden onto data entry teams." },
+      { text: "Ignore it because the model fills in blanks itself", correct: false, why: "Incorrect. Unspecified blanks invite hallucinated values." }
+    ],
+    explanation: "Grounded templates should tell the model how to behave when merge fields are empty (skip or adapt) instead of leaving blank-value behavior undefined.",
+    source: "Trailhead: Craft an Effective Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
+  },
+  {
+    id: "pe27",
+    category: "prompt-engineering",
+    type: "single",
+    question: "When is calling a model through the Models API preferable to using a Prompt Builder template?",
+    options: [
+      { text: "When developers need programmatic control inside custom code", correct: true, why: "Correct. The Models API serves code-first integration scenarios." },
+      { text: "When business admins want to ground prompts in CRM data", correct: false, why: "Incorrect. Prompt Builder is built for no-code CRM grounding." },
+      { text: "When the prompt must respect the user's record permissions", correct: false, why: "Incorrect. Template-based grounding enforces permissions natively." },
+      { text: "When no-code template versioning is the top priority", correct: false, why: "Incorrect. Versioning favors Prompt Builder over raw API calls." }
+    ],
+    explanation: "Prompt Builder targets no-code, grounded, permission-aware templates; the Models API is for developers who need programmatic model access from custom code.",
+    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+  },
+  {
+    id: "pe28",
+    category: "prompt-engineering",
+    type: "single",
+    question: "You want the template's output to follow a specific format every time. Which technique most directly improves format consistency?",
+    options: [
+      { text: "Include a few examples of the input and desired output", correct: true, why: "Correct. Few-shot examples demonstrate the expected pattern." },
+      { text: "Increase the template's maximum token length setting", correct: false, why: "Incorrect. Length limits don't shape output format." },
+      { text: "Repeat the format instruction three times in capital letters", correct: false, why: "Incorrect. Repetition is weaker than showing examples." },
+      { text: "Add more merge fields to ground the formatting", correct: false, why: "Incorrect. Merge fields supply data, not formatting patterns." }
+    ],
+    explanation: "Few-shot examples are the most reliable way to lock in output format: the model pattern-matches the demonstrated input and output pairs.",
+    source: "Trailhead: Craft an Effective Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
+  },
+  {
+    id: "pe29",
+    category: "prompt-engineering",
+    type: "single",
+    question: "How should instructions and grounded data be organized inside a prompt template, per prompt-writing guidance?",
+    options: [
+      { text: "In clearly separated, labeled sections with delimiters", correct: true, why: "Correct. Structure helps the model tell instructions from data." },
+      { text: "As one continuous paragraph to save template space", correct: false, why: "Incorrect. Walls of text blur the line between data and guidance." },
+      { text: "In random order so the model stays flexible", correct: false, why: "Incorrect. Order and structure improve reliability, not confusion." },
+      { text: "Only in the template name so they are easy to find", correct: false, why: "Incorrect. Names don't reach the model as prompt content." }
+    ],
+    explanation: "Well-structured templates use labeled sections and delimiters to separate instructions, context, and data, which makes model behavior more predictable.",
+    source: "Prompt Builder Whitepaper",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
+  },
+  {
+    id: "pe30",
+    category: "prompt-engineering",
+    type: "single",
+    question: "An admin cannot find a Flow as a grounding resource in a prompt template. What is the most likely cause?",
+    options: [
+      { text: "The Flow has not been activated in the org", correct: true, why: "Correct. Only activated Flows appear as grounding resources." },
+      { text: "The Flow was created before Prompt Builder existed", correct: false, why: "Incorrect. Creation date doesn't gate availability." },
+      { text: "The template is a Field Generation type template", correct: false, why: "Incorrect. Template type doesn't hide activated Flows." },
+      { text: "Flows can never be used as grounding resources", correct: false, why: "Incorrect. Flows are a supported grounding resource type." }
+    ],
+    explanation: "Only activated Flows show up as available grounding resources in Prompt Builder; an inactive Flow stays hidden from the resource picker.",
+    source: "Trailhead: Craft an Effective Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
+  },
+  {
+    id: "pe31",
+    category: "prompt-engineering",
+    type: "single",
+    question: "An admin deactivates a prompt template that an agent action still references. What is the result?",
+    options: [
+      { text: "The agent can no longer use that template for responses", correct: true, why: "Correct. Deactivation removes the template from available use." },
+      { text: "The agent keeps using the last cached version forever", correct: false, why: "Incorrect. Deactivated templates stop serving the agent." },
+      { text: "The template is automatically reactivated by the agent", correct: false, why: "Incorrect. Agents cannot reactivate templates on their own." },
+      { text: "Only the template's merge fields stop working", correct: false, why: "Incorrect. The whole template becomes unavailable." }
+    ],
+    explanation: "Activation gates template usage. Deactivating a template removes it from the actions and grounding available to agents until it is reactivated.",
+    source: "Trailhead: Bring Your Prompt to Life with Agent Actions",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/bring-your-prompt-to-life-with-agent-actions"
+  },
+  {
+    id: "pe32",
+    category: "prompt-engineering",
+    type: "multi",
+    question: "Which of the following improve the quality of a Prompt Builder template's output? (Select all that apply)",
+    options: [
+      { text: "Ground the template in relevant business data", correct: true, why: "Correct. Grounding supplies the facts the model needs." },
+      { text: "Give clear, step-by-step instructions", correct: true, why: "Correct. Clear instructions reduce ambiguity in outputs." },
+      { text: "Include examples of the desired output", correct: true, why: "Correct. Examples demonstrate the expected pattern." },
+      { text: "Specify the output format and length explicitly", correct: true, why: "Correct. Explicit specs make results consistent." },
+      { text: "Remove all instructions and rely on the model", correct: false, why: "Incorrect. Unguided prompts produce unpredictable output." },
+      { text: "Use the longest possible prompt regardless of relevance", correct: false, why: "Incorrect. Length without relevance hurts quality." },
+      { text: "Hide merge fields so the model improvises values", correct: false, why: "Incorrect. Improvised values cause hallucinations." },
+      { text: "Test once and never revise the template again", correct: false, why: "Incorrect. Templates improve through iteration." }
+    ],
+    explanation: "Quality comes from grounding, clear instructions, examples, and explicit format specs, plus ongoing iteration. Volume, removed guidance, and improvisation all hurt output quality.",
+    source: "Trailhead: Craft an Effective Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
+  },
+  {
+    id: "pe33",
+    category: "prompt-engineering",
+    type: "single",
+    question: "Stakeholders want warmer, less formal agent replies. Where is this controlled in a prompt template?",
+    options: [
+      { text: "In the template instructions, which can set tone and persona", correct: true, why: "Correct. Instructions define tone, persona, and style." },
+      { text: "In the template's name and description fields", correct: false, why: "Incorrect. Metadata fields don't shape model output." },
+      { text: "In the merge field ordering of the template", correct: false, why: "Incorrect. Ordering affects data, not writing style." },
+      { text: "Nowhere, because tone is fixed by the underlying model", correct: false, why: "Incorrect. Tone is steerable through instructions." }
+    ],
+    explanation: "Tone, persona, and style are controlled in the template's instructions. Merge fields supply data; they don't determine how the model writes.",
+    source: "Trailhead: Craft an Effective Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
   }
 );

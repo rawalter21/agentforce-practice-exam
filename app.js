@@ -261,7 +261,7 @@ const CATEGORY_META = {
     const correct = state.order.filter(id => state.results[id] && state.results[id].pass).length;
 
     progressText.textContent = `${answered} of ${total} answered`;
-    scoreText.textContent = answered > 0 ? `${correct}/${answered} answered correctly` : "—";
+    scoreText.textContent = answered > 0 ? `${correct}/${answered} answered correctly (${Math.round((correct / answered) * 100)}%)` : "—";
     progressFill.style.width = total ? `${(answered / total) * 100}%` : "0%";
 
     if (answered === total && total > 0) {

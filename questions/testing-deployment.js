@@ -358,5 +358,132 @@ QUESTIONS.push(
     explanation: "Agentforce Testing Center lets you validate agents and prompt templates at the turn level (single response quality) and at the conversation level (multi-turn behavior), catching issues before deployment.",
     source: "Agentforce Testing Center documentation",
     sourceUrl: "https://help.salesforce.com/s/articleView?id=testing_center_overview.htm"
+  },
+  {
+    id: "tdm24",
+    category: "testing-deployment",
+    type: "multi",
+    question: "Which of the following should be part of validating an Agentforce deployment? (Select all that apply)",
+    options: [
+      { text: "Run the agent test suite against realistic utterances", correct: true, why: "Correct. Test suites validate behavior before launch." },
+      { text: "Have pilot users try the agent before full launch", correct: true, why: "Correct. Pilot users surface real-world issues early." },
+      { text: "Verify permissions and the agent user in the target org", correct: true, why: "Correct. Permissions are configured per org." },
+      { text: "Confirm the agent appears in its configured channel", correct: true, why: "Correct. Channel placement must be verified after deploy." },
+      { text: "Assume sandbox results guarantee production behavior", correct: false, why: "Incorrect. Org differences can change behavior." },
+      { text: "Skip testing because guardrails prevent all issues", correct: false, why: "Incorrect. Guardrails constrain; they don't replace testing." },
+      { text: "Deploy without reviewing referenced flows and templates", correct: false, why: "Incorrect. Referenced components must be reviewed and included." },
+      { text: "Wait for user complaints to find deployment gaps", correct: false, why: "Incorrect. Gaps should be found before users hit them." }
+    ],
+    explanation: "Deployment validation combines test suites, pilot users, permission checks, and channel verification in the target org, rather than assuming sandbox success carries over.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
+  },
+  {
+    id: "tdm25",
+    category: "testing-deployment",
+    type: "single",
+    question: "An agent has just launched to production users. What should the team do first?",
+    options: [
+      { text: "Monitor conversations and analytics for early issues", correct: true, why: "Correct. Monitoring catches quality and adoption issues early." },
+      { text: "Disable the agent until 100 cases have been handled", correct: false, why: "Incorrect. Disabling blocks the value launch is meant to deliver." },
+      { text: "Delete all test data from the production org", correct: false, why: "Incorrect. Test data cleanup isn't the launch priority." },
+      { text: "Rebuild the agent in a second org for comparison", correct: false, why: "Incorrect. Parallel rebuilds add cost without insight." }
+    ],
+    explanation: "Launch is not the finish line. Ongoing monitoring of conversations and analytics is how teams catch quality issues, adoption gaps, and failures early.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "tdm26",
+    category: "testing-deployment",
+    type: "single",
+    question: "What makes an effective test suite for an Agentforce agent?",
+    options: [
+      { text: "Diverse utterances covering topics, actions, and edge cases", correct: true, why: "Correct. Diversity exposes routing and action failures." },
+      { text: "One happy-path utterance repeated across many runs", correct: false, why: "Incorrect. Repetition tests nothing new." },
+      { text: "Only tests that use the agent's exact template wording", correct: false, why: "Incorrect. Real users don't phrase requests that way." },
+      { text: "Tests limited to the agent's greeting and sign-off", correct: false, why: "Incorrect. That skips the substance of conversations." }
+    ],
+    explanation: "Effective suites mirror real user diversity: many phrasings, all topics and actions, and edge cases, so regressions surface before users encounter them.",
+    source: "Trailhead: Trust Your Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
+  },
+  {
+    id: "tdm27",
+    category: "testing-deployment",
+    type: "single",
+    question: "What is the recommended sequence for bringing an Agentforce agent to production?",
+    options: [
+      { text: "Build and test in sandbox, package, deploy, then activate", correct: true, why: "Correct. Sandbox first, then deploy, then activate and verify." },
+      { text: "Activate in production first, then test under real load", correct: false, why: "Incorrect. Testing belongs before production exposure." },
+      { text: "Deploy only the agent, adding flows and templates later", correct: false, why: "Incorrect. Agents depend on their referenced components." },
+      { text: "Test in production because sandbox behavior differs", correct: false, why: "Incorrect. Sandboxes exist precisely for pre-production testing." }
+    ],
+    explanation: "The recommended path is build and test in a sandbox, package the agent with its components, deploy, then activate and verify, because agents depend on flows, templates, and permissions.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
+  },
+  {
+    id: "tdm28",
+    category: "testing-deployment",
+    type: "single",
+    question: "The knowledge base was significantly updated after the agent's last test run. What should the team do?",
+    options: [
+      { text: "Re-run the test suite to check answers against new content", correct: true, why: "Correct. Content changes require regression testing." },
+      { text: "Wait for users to report stale answers before testing", correct: false, why: "Incorrect. Users should not be the detection mechanism." },
+      { text: "Rebuild the agent from scratch with the new knowledge", correct: false, why: "Incorrect. Knowledge updates don't require agent rebuilds." },
+      { text: "Nothing, because knowledge updates propagate automatically", correct: false, why: "Incorrect. Propagation doesn't verify answer quality." }
+    ],
+    explanation: "Content changes can alter retrieved grounding and answers, so significant knowledge updates should be followed by re-running the regression test suite.",
+    source: "Trailhead: Trust Your Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
+  },
+  {
+    id: "tdm29",
+    category: "testing-deployment",
+    type: "multi",
+    question: "Which of the following should be verified after an agent is deployed and activated? (Select all that apply)",
+    options: [
+      { text: "Test utterances produce the expected agent behavior", correct: true, why: "Correct. Behavior verification confirms the deploy worked." },
+      { text: "Actions run with the correct permissions in production", correct: true, why: "Correct. Permissions must be verified in the target org." },
+      { text: "The agent is reachable through its configured channel", correct: true, why: "Correct. Channel placement must be confirmed live." },
+      { text: "All sandbox conversation history appears in production", correct: false, why: "Incorrect. Conversation data doesn't migrate with deploys." },
+      { text: "Guardrails are disabled by default in production orgs", correct: false, why: "Incorrect. Guardrails are not disabled by default." },
+      { text: "Flex Credit usage is automatically refunded after testing", correct: false, why: "Incorrect. Testing consumption isn't refunded." },
+      { text: "Every user in the org can see and use the agent", correct: false, why: "Incorrect. Access is controlled, not org-wide by default." }
+    ],
+    explanation: "Post-deployment verification confirms behavior, permissions, and channel access in the target org. Data, guardrail states, and access don't carry over on assumptions.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
+  },
+  {
+    id: "tdm30",
+    category: "testing-deployment",
+    type: "single",
+    question: "Before exposing a new agent to all customers, what rollout approach does Salesforce recommend?",
+    options: [
+      { text: "Pilot with a limited group of users, then expand", correct: true, why: "Correct. Phased rollout limits risk while validating." },
+      { text: "Launch to everyone at once to gather fast feedback", correct: false, why: "Incorrect. Full launch maximizes blast radius of defects." },
+      { text: "Keep the agent in sandbox until adoption is proven", correct: false, why: "Incorrect. Adoption can't be proven outside production." },
+      { text: "Deploy only during off-peak hours with no pilot", correct: false, why: "Incorrect. Timing doesn't replace pilot validation." }
+    ],
+    explanation: "A phased rollout with pilot users limits the blast radius of issues while the team continues validating in the real environment before full exposure.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
+  },
+  {
+    id: "tdm31",
+    category: "testing-deployment",
+    type: "single",
+    question: "An action that worked in sandbox fails in production with an access error. What is the most likely cause?",
+    options: [
+      { text: "The agent user lacks permissions in the production org", correct: true, why: "Correct. Permissions are configured separately per org." },
+      { text: "Production models refuse actions that sandbox models allow", correct: false, why: "Incorrect. Models behave the same across orgs." },
+      { text: "The action was deleted during the change set deploy", correct: false, why: "Incorrect. An access error points to permissions, not deletion." },
+      { text: "Production orgs block all Flow-based actions by default", correct: false, why: "Incorrect. No such blanket block exists." }
+    ],
+    explanation: "Permissions are per-org. The agent user and its permission sets must be configured in production exactly as they were in sandbox, or actions fail with access errors.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   }
 );

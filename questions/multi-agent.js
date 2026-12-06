@@ -12,7 +12,7 @@ QUESTIONS.push(
       { text: "Search index chunks in Data 360", correct: false, why: "Incorrect. Indexing is a RAG concept, unrelated to MCP." }
     ],
     explanation: "MCP architecture: host (agent platform), client, server (external tools/data). Admins govern which servers/tools are allowed; approved tools become callable agent actions.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation",
+    source: "Agentforce MCP documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
@@ -27,8 +27,8 @@ QUESTIONS.push(
       { text: "When the task requires fine-tuning a model", correct: false, why: "Incorrect. Neither protocol involves model fine-tuning." }
     ],
     explanation: "Multi-agent orchestration rule of thumb: use MCP to connect tools and data; use A2A when you need to delegate to another reasoning agent — including third-party or cross-org agents.",
-    source: "Exam guide: Multi-Agent Orchestration (5%); Agentforce interoperability documentation",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
   },
   {
     id: "ma3",
@@ -45,7 +45,7 @@ QUESTIONS.push(
       { text: "Proxy", correct: false, why: "Incorrect. Not one of MCP's three defined architecture roles." }
     ],
     explanation: "MCP uses a host/client/server model: the host application connects through clients to servers that expose tools and data.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration objectives",
+    source: "Agentforce MCP documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
@@ -60,7 +60,7 @@ QUESTIONS.push(
       { text: "A replacement for the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections still apply; MCP adds connectivity." }
     ],
     explanation: "MCP = open standard connecting agents to external tools/data via host, client, and server components — with governance over which servers/tools are allowed.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation",
+    source: "Agentforce MCP documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
@@ -75,7 +75,7 @@ QUESTIONS.push(
       { text: "Nobody — all MCP tools are available to every agent", correct: false, why: "Incorrect. Allowlisting/governance is explicit." }
     ],
     explanation: "MCP governance: admins register servers and control which tools are exposed as agent actions — least privilege applies to external tools too.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration",
+    source: "Agentforce MCP documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
@@ -93,7 +93,7 @@ QUESTIONS.push(
       { text: "Zero-configuration discovery of every tool in the ecosystem", correct: false, why: "Incorrect. Registration and allowlisting still govern what agents can use." }
     ],
     explanation: "Open protocols deliver interoperability and ecosystem benefits — while security governance and the Trust Layer remain the customer's and Salesforce's respective responsibilities.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    source: "Agentforce interoperability documentation",
     sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
@@ -123,7 +123,7 @@ QUESTIONS.push(
       { text: "Change sets", correct: false, why: "Incorrect. A deployment tool, unrelated to runtime interop." }
     ],
     explanation: "Cross-org agent collaboration is A2A's signature use case: delegate to another reasoning agent that performs its own reasoning.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    source: "Agentforce interoperability documentation",
     sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
@@ -174,7 +174,7 @@ QUESTIONS.push(
       { text: "It replaces Flows and Apex as the only customization option", correct: false, why: "Incorrect. MCP complements the existing agent action types." }
     ],
     explanation: "MCP summary: open standard, host/client/server, allowlisted server tools become actions, admin-governed — and distinct from A2A's reasoning delegation.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration",
+    source: "Agentforce MCP documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
@@ -219,7 +219,7 @@ QUESTIONS.push(
       { text: "Never — all multi-agent work must use subagents", correct: false, why: "Incorrect. A2A exists precisely for cross-agent delegation." }
     ],
     explanation: "Design boundary: same agent/job → subagents; different org/vendor/owner with independent reasoning → separate agents via A2A.",
-    source: "Agentforce interoperability guidance; exam guide Multi-Agent Orchestration",
+    source: "Agentforce interoperability guidance",
     sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
@@ -282,7 +282,7 @@ QUESTIONS.push(
       { text: "A2A is a proprietary Salesforce-only protocol", correct: false, why: "Incorrect. A2A is an open standard, not proprietary." }
     ],
     explanation: "One-line summary: MCP = tools & data connectivity; A2A = reasoning delegation between agents; both open standards.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    source: "Agentforce interoperability documentation",
     sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
@@ -312,8 +312,8 @@ QUESTIONS.push(
       { text: "It is only usable by Salesforce employees", correct: false, why: "Incorrect. It's a customer/developer-facing API." }
     ],
     explanation: "Integration toolbox: Agent API = programmatic agent invocation from external apps; MCP = tools/data; A2A = agent-to-agent delegation.",
-    source: "Exam guide: 'identify when it's appropriate to use Agent API'; Agentforce interoperability documentation",
-    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
+    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
   },
   {
     id: "ma21",
@@ -344,5 +344,125 @@ QUESTIONS.push(
     explanation: "The API Catalog acts as the centralized Setup hub where admins register MCP servers, manage their tools, and control which servers agents can use.",
     source: "Salesforce API Catalog documentation",
     sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
+  },
+  {
+    id: "ma23",
+    category: "multi-agent",
+    type: "single",
+    question: "When is a native Flow action preferable to exposing a system through MCP?",
+    options: [
+      { text: "When the capability already exists as a Flow in the org", correct: true, why: "Correct. Existing Flows are used directly as actions." },
+      { text: "When the capability lives in an external third-party system", correct: false, why: "Incorrect. External systems are the MCP scenario." },
+      { text: "When the agent must call tools from another vendor", correct: false, why: "Incorrect. Vendor tools fit MCP, not native Flows." },
+      { text: "When no admin access to Setup is available", correct: false, why: "Incorrect. Both approaches require admin setup." }
+    ],
+    explanation: "MCP connects external and system capabilities through an open standard. Capabilities already modeled as Flows in the org are used directly as agent actions.",
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
+  },
+  {
+    id: "ma24",
+    category: "multi-agent",
+    type: "single",
+    question: "In A2A, how does one agent learn another agent's capabilities before delegating?",
+    options: [
+      { text: "Through the other agent's published capability metadata", correct: true, why: "Correct. Agents advertise capabilities as metadata." },
+      { text: "By scraping the other agent's conversation transcripts", correct: false, why: "Incorrect. Transcripts aren't a discovery mechanism." },
+      { text: "Through a shared admin-maintained spreadsheet", correct: false, why: "Incorrect. Discovery is protocol-driven, not manual." },
+      { text: "It can't; capabilities must be hardcoded in advance", correct: false, why: "Incorrect. A2A is built for capability discovery." }
+    ],
+    explanation: "A2A agents advertise their capabilities through published metadata (agent-card style), so other agents can discover them and decide whether to delegate.",
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
+  },
+  {
+    id: "ma25",
+    category: "multi-agent",
+    type: "single",
+    question: "Before making a newly allowlisted MCP server's tools available to an agent, what should admins do?",
+    options: [
+      { text: "Test the server connection and verify tool responses", correct: true, why: "Correct. Validate MCP tools before exposing them." },
+      { text: "Disable guardrails so the tests can run freely", correct: false, why: "Incorrect. Guardrails stay on during validation." },
+      { text: "Publish the tools to all users org-wide first", correct: false, why: "Incorrect. Exposure follows validation, not precedes it." },
+      { text: "Wait for errors in production before testing", correct: false, why: "Incorrect. Discovery by failure is not governance." }
+    ],
+    explanation: "Admins should validate MCP server connectivity and tool behavior before exposing tools to agents, keeping rollout governed rather than discovery-by-failure.",
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
+  },
+  {
+    id: "ma26",
+    category: "multi-agent",
+    type: "single",
+    question: "A partner wants their Agentforce agent to delegate work to your agent. What must both sides establish?",
+    options: [
+      { text: "An interoperability connection using open agent protocols", correct: true, why: "Correct. Cross-org delegation runs on open protocols." },
+      { text: "Shared admin credentials for each other's orgs", correct: false, why: "Incorrect. Sharing admin credentials is a security risk." },
+      { text: "A single combined org containing both agents", correct: false, why: "Incorrect. Partners keep their own orgs." },
+      { text: "Identical prompt templates on both agents", correct: false, why: "Incorrect. Template parity isn't required for delegation." }
+    ],
+    explanation: "Cross-organization delegation runs through interoperability (A2A and the Agent API) with proper authentication, not shared credentials or merged orgs.",
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
+  },
+  {
+    id: "ma27",
+    category: "multi-agent",
+    type: "single",
+    question: "Why do MCP tool descriptions matter to an Agentforce agent?",
+    options: [
+      { text: "The agent uses them to decide when to invoke a tool", correct: true, why: "Correct. Descriptions drive tool selection decisions." },
+      { text: "They set the billing rate for each tool invocation", correct: false, why: "Incorrect. Descriptions carry no billing information." },
+      { text: "They encrypt parameters passed to the tool", correct: false, why: "Incorrect. Encryption isn't a description function." },
+      { text: "They rename the tool in the agent's audit logs", correct: false, why: "Incorrect. Logging names aren't controlled by descriptions." }
+    ],
+    explanation: "Agents select tools based on name and description metadata, so clear, accurate MCP tool descriptions directly drive correct tool selection.",
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
+  },
+  {
+    id: "ma28",
+    category: "multi-agent",
+    type: "single",
+    question: "Two companies each run their own Agentforce agent and want them to collaborate. What enables this?",
+    options: [
+      { text: "Agent-to-agent interoperability between the two orgs", correct: true, why: "Correct. Interoperability connects separate agents." },
+      { text: "Merging both agents into one shared agent record", correct: false, why: "Incorrect. Companies keep separate orgs and agents." },
+      { text: "Copying each org's MCP server registrations", correct: false, why: "Incorrect. Registrations are org-local, not copyable." },
+      { text: "Disabling guardrails on both agents", correct: false, why: "Incorrect. Guardrail removal isn't a collaboration mechanism." }
+    ],
+    explanation: "Interoperability lets separate agents, even across orgs and vendors, delegate and exchange work through open protocols such as A2A.",
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
+  },
+  {
+    id: "ma29",
+    category: "multi-agent",
+    type: "single",
+    question: "Your agent delegates a task to an external agent via A2A. What responsibility remains with your organization?",
+    options: [
+      { text: "Reviewing and governing the external agent's outputs", correct: true, why: "Correct. Accountability stays with the delegating org." },
+      { text: "None, because delegation transfers all responsibility", correct: false, why: "Incorrect. Delegation never transfers accountability." },
+      { text: "Running the external agent's internal reasoning steps", correct: false, why: "Incorrect. Internal reasoning isn't your responsibility." },
+      { text: "Maintaining the external agent's model weights", correct: false, why: "Incorrect. You don't operate the external agent." }
+    ],
+    explanation: "Delegation doesn't transfer accountability: customers remain responsible for what reaches their users, including responses produced by external agents.",
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
+  },
+  {
+    id: "ma30",
+    category: "multi-agent",
+    type: "single",
+    question: "Within a single Agentforce agent that has subagents, what decides which subagent handles a request?",
+    options: [
+      { text: "The parent agent's reasoning, guided by descriptions", correct: true, why: "Correct. Delegation follows subagent descriptions." },
+      { text: "A random selector rotates through subagents equally", correct: false, why: "Incorrect. Selection is reasoned, not random." },
+      { text: "Users must pick the subagent from a menu first", correct: false, why: "Incorrect. Users don't route to subagents manually." },
+      { text: "The subagent with the most actions always wins", correct: false, why: "Incorrect. Action count doesn't determine routing." }
+    ],
+    explanation: "The orchestrating agent reasons over subagent descriptions and instructions to delegate work, which is why distinct, clear descriptions matter for correct routing.",
+    source: "Trailhead: Cert Prep - Explore Multi-Agent Interoperability",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
   }
 );
