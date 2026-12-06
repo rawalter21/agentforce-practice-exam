@@ -8,7 +8,7 @@ Just open `index.html` in any modern browser (double-click it, or right-click â†
 
 ## What This Is
 
-- **129 practice questions** written from free, public Salesforce materials:
+- **139 practice questions** written from free, public Salesforce materials:
   - The official [Salesforce Certified Agentforce Specialist Exam Guide](https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1)
   - Trailhead modules (Cert Prep: Agentforce Specialist, Prompt Builder, RAG/Data 360, Trust Layer, agent troubleshooting, deployment)
   - Salesforce Help and developer documentation
@@ -19,12 +19,12 @@ These are **original practice questions**, not actual exam content (which is pro
 
 | Exam Domain | Real Exam Weight | Questions Here |
 |---|---|---|
-| AI Agents | 35% | 22 |
-| Prompt Engineering | 20% | 22 |
+| AI Agents | 35% | 26 |
+| Prompt Engineering | 20% | 25 |
 | Data 360 Fundamentals | 20% | 22 |
-| Testing, Deployment & Maintenance | 10% | 22 |
-| Governance & Observability | 10% | 20 |
-| Multi-Agent Orchestration | 5% | 21 |
+| Testing, Deployment & Maintenance | 10% | 23 |
+| Governance & Observability | 10% | 21 |
+| Multi-Agent Orchestration | 5% | 22 |
 
 10 questions are multi-select ("Select all that apply"); the rest are single-answer.
 
@@ -46,12 +46,13 @@ These are **original practice questions**, not actual exam content (which is pro
 |---|---|
 | `index.html` | App shell and layout |
 | `styles.css` | Dark theme styling |
-| `questions.js` | The question bank (edit this to add/modify questions) |
+| `questions/` | The question bank, one file per category (edit these to add/modify questions) |
+| `questions/core.js` | Declares the shared `QUESTIONS` array |
 | `app.js` | Rendering, answer checking, scoring, exam sampling logic |
 
 ## Adding or Editing Questions
 
-Questions live in `questions.js` as a plain array. Each entry looks like:
+Questions live in the `questions/` folder â€” one file per category (`prompt-engineering.js`, `ai-agents.js`, `data-360.js`, `testing-deployment.js`, `governance-observability.js`, `multi-agent.js`). Each file calls `QUESTIONS.push(...)` with objects in this shape:
 
 ```js
 {
