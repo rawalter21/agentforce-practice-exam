@@ -70,7 +70,9 @@ QUESTIONS.push(
       { text: "Hybrid search index, combining vector and keyword search", correct: true, why: "Correct." },
       { text: "Enriched search index, adding LLM-generated metadata and question chunks", correct: true, why: "Correct." },
       { text: "Graph search index, traversing relationships between records", correct: false, why: "Incorrect. Data graphs exist for grounding, but this isn't a search index type." },
-      { text: "Full-text SQL index, querying records with SQL-like syntax", correct: false, why: "Incorrect. Not a Data 360 search index type." }
+      { text: "Full-text SQL index, querying records with SQL-like syntax", correct: false, why: "Incorrect. Not a Data 360 search index type." },
+      { text: "Semantic cache index, storing recent answers for instant reuse", correct: false, why: "Incorrect. Caching answers isn't a Data 360 search index type." },
+      { text: "Geo-spatial index, locating records by map coordinates", correct: false, why: "Incorrect. Not offered as a Data 360 search index type." }
     ],
     explanation: "Data 360 search index types: vector, hybrid, and enriched (an enhancement layer that adds metadata/question chunks).",
     source: "Trailhead: Understanding Search Index Types in Data 360",
@@ -161,7 +163,9 @@ QUESTIONS.push(
       { text: "The number of results to return (the retrieval window)", correct: true, why: "Correct — a key tuning knob for context quality." },
       { text: "Which fields to return alongside the results", correct: true, why: "Correct." },
       { text: "The embedding model used to train a new foundation model", correct: false, why: "Incorrect. Retrievers configure search behavior, not model training." },
-      { text: "The prompt template's activation status in Setup", correct: false, why: "Incorrect. Template activation is a Prompt Builder concern." }
+      { text: "The prompt template's activation status in Setup", correct: false, why: "Incorrect. Template activation is a Prompt Builder concern." },
+      { text: "The foundation model that ultimately generates the answer", correct: false, why: "Incorrect. Retrievers supply context; they don't choose the generation model." },
+      { text: "The schedule that refreshes the underlying CRM records", correct: false, why: "Incorrect. Data sync schedules are managed separately from retrievers." }
     ],
     explanation: "Custom retrievers refine search: filters, result count, and fields to return — letting each prompt/agent get the most context-relevant information.",
     source: "Trailhead: Advanced RAG with Data 360 and Agentforce (Build a Retriever)",
@@ -207,7 +211,9 @@ QUESTIONS.push(
       { text: "Uploaded files such as text, HTML, and PDFs", correct: true, why: "Correct." },
       { text: "Web search results", correct: true, why: "Correct." },
       { text: "Structured CRM report snapshots", correct: false, why: "Incorrect. Data Libraries only support unstructured data." },
-      { text: "Salesforce Setup audit logs", correct: false, why: "Incorrect. Not a Data Library source." }
+      { text: "Salesforce Setup audit logs", correct: false, why: "Incorrect. Not a Data Library source." },
+      { text: "Data 360 segments built from structured CRM objects", correct: false, why: "Incorrect. Data Libraries handle unstructured sources; structured grounding uses other mechanisms." },
+      { text: "Apex classes and custom metadata stored in the org", correct: false, why: "Incorrect. Code and metadata aren't Data Library sources." }
     ],
     explanation: "Agentforce Data Libraries support unstructured sources only: Knowledge base, uploaded files, and web search. Structured data grounding goes through other mechanisms.",
     source: "Trailhead: Enhance AI Performance with Real-World Data Insights; Data Cloud-Powered Agentforce",

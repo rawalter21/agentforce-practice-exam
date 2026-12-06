@@ -25,7 +25,9 @@ QUESTIONS.push(
       { text: "Flex templates, which support multiple objects, free-text inputs, and data models", correct: true, why: "Correct." },
       { text: "Standard templates, which are pre-built for scoped use cases such as service replies or work summaries", correct: true, why: "Correct." },
       { text: "Apex Prompt templates, which let developers wrap prompt logic inside an Apex class", correct: false, why: "Incorrect. There is no 'Apex Prompt' template type; Apex integrates via flows or actions instead." },
-      { text: "Model Fine-Tune templates, which train a model on org data before generating responses", correct: false, why: "Incorrect. Fine-tuning is out of Agentforce Specialist scope and is not a template type." }
+      { text: "Model Fine-Tune templates, which train a model on org data before generating responses", correct: false, why: "Incorrect. Fine-tuning is out of Agentforce Specialist scope and is not a template type." },
+      { text: "Voice Sync templates, which pair prompts with voice channel scripts", correct: false, why: "Incorrect. There is no Voice Sync template type." },
+      { text: "Validation templates, which check other prompts for policy compliance", correct: false, why: "Incorrect. Not a Prompt Builder template type." }
     ],
     explanation: "Prompt Builder offers three families: Field Generation, Flex, and Standard templates (scoped use cases like Einstein Service Replies, Work Summaries, Sales Coaching, Sales Pitch).",
     source: "Trailhead: Create and Optimize Prompt Templates for AI",
@@ -71,7 +73,9 @@ QUESTIONS.push(
       { text: "Control output length by specifying a character or word limit in the instructions", correct: true, why: "Correct. Specifying length is a documented technique for managing generated content." },
       { text: "Provide default values in the prompt so null merge fields don't break the output", correct: true, why: "Correct. Defaults protect against null merge fields producing broken or hallucinated output." },
       { text: "Use words like 'indirectly', 'subtly', or 'convey' to soften how instructions are read", correct: false, why: "Incorrect. Salesforce explicitly says to avoid these words — the model won't understand them." },
-      { text: "Let the LLM infer business rules that aren't written out in the prompt instructions", correct: false, why: "Incorrect. A core guideline: don't rely on the LLM to infer rules — state them directly." }
+      { text: "Let the LLM infer business rules that aren't written out in the prompt instructions", correct: false, why: "Incorrect. A core guideline: don't rely on the LLM to infer rules — state them directly." },
+      { text: "Repeat the same instruction many times to increase the odds it's followed", correct: false, why: "Incorrect. Repetition adds noise; clarity and structure beat volume." },
+      { text: "Write instructions as one dense paragraph without section separators", correct: false, why: "Incorrect. Guidance recommends structure and separators like ### for readability." }
     ],
     explanation: "Strong, explicit guardrail language, length limits, examples, section separators (###), and null-safe defaults are best practices. Ambiguous softening words and implied rules are anti-patterns.",
     source: "Trailhead: Customizing Agentforce SDR (guardrail language); Agent Behavior Troubleshooting in Agentforce",
@@ -102,7 +106,10 @@ QUESTIONS.push(
       { text: "Toxicity detection that scans and scores prompts and outputs for harmful content", correct: true, why: "Correct." },
       { text: "Secure data retrieval and dynamic grounding that respect user permissions", correct: true, why: "Correct." },
       { text: "A generative AI audit trail that records prompt activity and safety scores", correct: true, why: "Correct." },
-      { text: "Automatic fine-tuning of foundation models using your organization's CRM data", correct: false, why: "Incorrect. The opposite is true — customer data is never used to train models." }
+      { text: "Automatic fine-tuning of foundation models using your organization's CRM data", correct: false, why: "Incorrect. The opposite is true — customer data is never used to train models." },
+      { text: "Automatic deletion of the original records referenced in a prompt", correct: false, why: "Incorrect. Masking protects data in transit; records are not deleted." },
+      { text: "Real-time translation of every prompt into the user's language", correct: false, why: "Incorrect. Translation is not a Trust Layer capability." },
+      { text: "A public dashboard ranking agents by their toxicity scores", correct: false, why: "Incorrect. No such public ranking exists." }
     ],
     explanation: "Trust Layer features include zero data retention, toxicity/prompt-injection detection, secure data retrieval and dynamic grounding, data masking (for embedded gen AI features), and the audit trail — never model training on customer data.",
     source: "Salesforce Help: The Einstein Trust Layer; Agentforce Privacy FAQ",
@@ -148,7 +155,10 @@ QUESTIONS.push(
       { text: "Related list resources that embed a limited set of related records into the prompt", correct: true, why: "Correct — noting related lists return only the first few records regardless of status." },
       { text: "Inputs from an activated Flow that filters and returns exactly the data needed", correct: true, why: "Correct. The flow must be activated to be usable as a resource." },
       { text: "A retriever over an Agentforce Data Library that pulls relevant chunks (RAG)", correct: true, why: "Correct." },
-      { text: "Instructions asking the LLM to recall company policies from its training data", correct: false, why: "Incorrect. LLMs don't know your private data, and training on customer data is out of scope." }
+      { text: "Instructions asking the LLM to recall company policies from its training data", correct: false, why: "Incorrect. LLMs don't know your private data, and training on customer data is out of scope." },
+      { text: "Asking the LLM to guess values from its general world knowledge", correct: false, why: "Incorrect. General knowledge isn't grounding in your org's data." },
+      { text: "Hard-coding values into the template text at build time", correct: false, why: "Incorrect. Static text isn't dynamic grounding from business data." },
+      { text: "Enabling web search inside the LLM provider's own chat application", correct: false, why: "Incorrect. Grounding pulls org data through supported resources." }
     ],
     explanation: "Grounding techniques include merge fields, related lists, flow inputs, and Data 360 retrievers (RAG via Agentforce Data Library). The LLM cannot know your org's private data otherwise.",
     source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; Prompt Builder whitepaper; exam objective 'identify the appropriate grounding technique'",
@@ -194,7 +204,10 @@ QUESTIONS.push(
       { text: "In Flows, so automation can generate AI content inline with other steps", correct: true, why: "Correct." },
       { text: "In Apex and Lightning Web Components within custom applications", correct: true, why: "Correct. The whitepaper lists Apex, LWC, and other flow-of-work surfaces." },
       { text: "As a Field Generation target that writes results directly to a record field", correct: true, why: "Correct." },
-      { text: "As a replacement for the Einstein Trust Layer on those invocations", correct: false, why: "Incorrect. Every invocation still passes through the Trust Layer." }
+      { text: "As a replacement for the Einstein Trust Layer on those invocations", correct: false, why: "Incorrect. Every invocation still passes through the Trust Layer." },
+      { text: "As a standalone replacement for the org's sharing rules", correct: false, why: "Incorrect. Templates don't govern data access." },
+      { text: "Inside the LLM provider's model training pipeline", correct: false, why: "Incorrect. Customer data is never fed to model training." },
+      { text: "As a scheduled batch job that rewrites all records nightly", correct: false, why: "Incorrect. Templates generate content on invocation, not in batch rewrites." }
     ],
     explanation: "Activated templates plug into the flow of work: Agentforce actions, Flows, Apex, LWC, and field generation. Every invocation still passes through the Trust Layer.",
     source: "Prompt Builder whitepaper: 'Activate prompts in the flow of work' (Email, LWC, Apex, Flow, Field, C360, Agentforce)",
@@ -285,7 +298,10 @@ QUESTIONS.push(
       { text: "A clear goal and instructions describing what you're trying to accomplish", correct: true, why: "Correct." },
       { text: "Context and grounding data pulled from CRM and Data 360 records", correct: true, why: "Correct — 'most importantly' per the whitepaper." },
       { text: "Constraints, guardrails, and output format guidance for consistent results", correct: true, why: "Correct." },
-      { text: "A description of the LLM's underlying training dataset and cutoff", correct: false, why: "Incorrect. Builders don't supply model training details in templates." }
+      { text: "A description of the LLM's underlying training dataset and cutoff", correct: false, why: "Incorrect. Builders don't supply model training details in templates." },
+      { text: "The model's parameter count and licensing terms", correct: false, why: "Incorrect. Model internals aren't template ingredients." },
+      { text: "A listing of every object and field in the org", correct: false, why: "Incorrect. Templates ground only the data they need." },
+      { text: "Screenshots of the desired output pasted into the template body", correct: false, why: "Incorrect. Templates use text-based structure, not images." }
     ],
     explanation: "High-quality template ingredients: participants/relationships, goal/instructions, context/grounding, and constraints/guardrails/format.",
     source: "Salesforce Prompt Builder whitepaper: 'Elements of a high-quality prompt template'",

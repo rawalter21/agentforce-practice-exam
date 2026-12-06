@@ -10,7 +10,10 @@ QUESTIONS.push(
       { text: "Test cases can be provided via a CSV template with utterances and expected outcomes", correct: true, why: "Correct." },
       { text: "It can use generative AI to create test scenarios automatically", correct: true, why: "Correct." },
       { text: "It is the recommended way to test agents directly in production", correct: false, why: "Incorrect. Testing in production is explicitly discouraged." },
-      { text: "It deploys agents between orgs as part of the release process", correct: false, why: "Incorrect. Deployment uses change sets, DevOps Center, or CLI." }
+      { text: "It deploys agents between orgs as part of the release process", correct: false, why: "Incorrect. Deployment uses change sets, DevOps Center, or CLI." },
+      { text: "Test runs that never touch CRM data in any org", correct: false, why: "Incorrect. Tests can modify data, which is why sandbox use is required." },
+      { text: "A requirement that the agent be deactivated before testing", correct: false, why: "Incorrect. No such deactivation requirement exists." },
+      { text: "Test results that bypass the Einstein Trust Layer for speed", correct: false, why: "Incorrect. Every invocation passes through the Trust Layer." }
     ],
     explanation: "Testing Center: sandbox-only, CSV- or AI-generated test cases, evaluates expected subagents/actions/responses, supports batch runs. It validates behavior — it does not deploy anything.",
     source: "Trailhead: Set Up Testing Criteria; Understanding Trust in Agentforce Testing Methods; Salesforce press release (Nov 2024)",
@@ -146,7 +149,9 @@ QUESTIONS.push(
       { text: "The Agentforce Testing API with code-based test definitions", correct: true, why: "Correct. Metadata API / Connect API access." },
       { text: "Conversation-level and multi-turn testing through the Testing API", correct: true, why: "Correct. Covers handoffs, prompt templates, voice quality." },
       { text: "Data Loader with a special testing mode", correct: false, why: "Incorrect. Data Loader moves records — no testing capability." },
-      { text: "Workbench SOQL console queries", correct: false, why: "Incorrect. A query tool, not a testing surface." }
+      { text: "Workbench SOQL console queries", correct: false, why: "Incorrect. A query tool, not a testing surface." },
+      { text: "Chrome DevTools console scripting against the agent UI", correct: false, why: "Incorrect. Not an official agent testing method." },
+      { text: "A SOQL query that lists all agent conversation responses", correct: false, why: "Incorrect. Querying data isn't running agent tests." }
     ],
     explanation: "Three testing surfaces: Testing Center (UI, CSV), Agentforce DX (CLI, YAML), Testing API (code, XML/metadata) — the latter two support custom evaluations.",
     source: "Salesforce Developers: Get Started with Testing Agents",
@@ -192,7 +197,9 @@ QUESTIONS.push(
       { text: "Deploy Change Sets and Modify Metadata Through Metadata API Functions", correct: true, why: "Correct. Required for inbound deployment and connection editing." },
       { text: "View Setup and Views only", correct: false, why: "Incorrect. Viewing setup doesn't permit change set operations." },
       { text: "API Enabled only", correct: false, why: "Incorrect. API Enabled alone doesn't grant deploy/upload rights." },
-      { text: "No special permissions — any admin has them implicitly", correct: false, why: "Incorrect. These specific system permissions must be granted." }
+      { text: "No special permissions — any admin has them implicitly", correct: false, why: "Incorrect. These specific system permissions must be granted." },
+      { text: "Manage Customers permission for cross-org deployments", correct: false, why: "Incorrect. Not a change set requirement." },
+      { text: "Modify All Data to move Agentforce metadata between orgs", correct: false, why: "Incorrect. That broad permission isn't what change sets require." }
     ],
     explanation: "Change set permissions: Create and Upload Change Sets (outbound); Deploy Change Sets + Modify Metadata Through Metadata API Functions (inbound deployment and connection editing).",
     source: "Trailhead: Update Agentforce Concepts (change set permission requirements)",
@@ -253,7 +260,10 @@ QUESTIONS.push(
       { text: "Required licenses and enabled features verified in the target org", correct: true, why: "Correct." },
       { text: "All deployed flows have the correct version activated", correct: true, why: "Correct. Flows arrive inactive from change sets." },
       { text: "Embedded Service web deployments published if the agent uses them", correct: true, why: "Correct." },
-      { text: "The production LLM pre-trained on the agent's topics", correct: false, why: "Incorrect. No model training is part of deployment." }
+      { text: "The production LLM pre-trained on the agent's topics", correct: false, why: "Incorrect. No model training is part of deployment." },
+      { text: "A backup email inbox monitored by the agent's vendor", correct: false, why: "Incorrect. Not part of the deployment checklist." },
+      { text: "Rewriting all existing Flows to run through the agent", correct: false, why: "Incorrect. Only the agent's own dependencies need to be ready." },
+      { text: "Purchasing additional Data 360 storage before deploying", correct: false, why: "Incorrect. No such prerequisite is part of the checklist." }
     ],
     explanation: "Checklist: built/tested agent, agent user with permissions, channel readiness, licenses/features enabled, metadata deployed, flows activated, permission sets assigned, web deployments published, agent active.",
     source: "Trailhead: Deploy an AI Agent with Agentforce (Before You Deploy / basic steps)",

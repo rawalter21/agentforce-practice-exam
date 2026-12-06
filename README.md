@@ -26,7 +26,7 @@ These are **original practice questions**, not actual exam content (which is pro
 | Governance & Observability | 10% | 21 |
 | Multi-Agent Orchestration | 5% | 22 |
 
-10 questions are multi-select ("Select all that apply"); the rest are single-answer.
+27 questions are multi-select ("Select all that apply") with 7–8 options and at least as many incorrect as correct options; the rest are single-answer.
 
 ## Features
 

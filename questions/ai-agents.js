@@ -40,7 +40,10 @@ QUESTIONS.push(
       { text: "Apex custom actions implementing logic developers write themselves", correct: true, why: "Correct." },
       { text: "Activated prompt templates, adding an LLM-powered step to the agent", correct: true, why: "Correct." },
       { text: "Standard actions such as creating or updating records out of the box", correct: true, why: "Correct." },
-      { text: "Direct SQL statements executed against the org database on demand", correct: false, why: "Incorrect. Agents don't run raw SQL; access goes through permissioned actions." }
+      { text: "Direct SQL statements executed against the org database on demand", correct: false, why: "Incorrect. Agents don't run raw SQL; access goes through permissioned actions." },
+      { text: "Emails the LLM composes and sends without any configured action", correct: false, why: "Incorrect. Agents only act through configured, permissioned actions." },
+      { text: "Unrestricted REST calls to any external URL the model chooses", correct: false, why: "Incorrect. External calls go through registered, allowlisted integrations." },
+      { text: "A second LLM fine-tuned specifically to serve as an action", correct: false, why: "Incorrect. Actions are configured components, not fine-tuned models." }
     ],
     explanation: "Standard actions (CRUD, etc.) plus custom actions built from Flows, Apex, or prompt templates make up the agent action catalog.",
     source: "Exam guide: 'standard Agent actions, and custom Agent actions'; Trailhead: Agent Actions — Enhance Your Prompt Skills Today",
@@ -116,7 +119,10 @@ QUESTIONS.push(
       { text: "Slack, for example for employee-facing agents", correct: true, why: "Correct." },
       { text: "Email and voice channels", correct: true, why: "Correct. The exam objectives explicitly list these channels." },
       { text: "The Agent API for custom and external applications", correct: true, why: "Correct." },
-      { text: "Direct telnet access to the Atlas reasoning engine", correct: false, why: "Incorrect. Not a real integration channel." }
+      { text: "Direct telnet access to the Atlas reasoning engine", correct: false, why: "Incorrect. Not a real integration channel." },
+      { text: "Batch file uploads processed through Data Loader", correct: false, why: "Incorrect. Data Loader moves records; it isn't an agent channel." },
+      { text: "Direct read access to the agent's underlying model weights", correct: false, why: "Incorrect. Model internals are never exposed to users." },
+      { text: "An internal debug console used only by Salesforce support staff", correct: false, why: "Incorrect. That's a support tool, not a customer interaction channel." }
     ],
     explanation: "Channels include digital experience (Experience Cloud), Slack, email, voice, and the Agent API for external apps — the exam asks you to explain connecting agents to each.",
     source: "Exam guide: 'Explain the process for connecting agents to various channels such as digital experience, email, voice, and Slack'",
@@ -177,7 +183,9 @@ QUESTIONS.push(
       { text: "Building secure agent guardrails by restricting topics and actions appropriately", correct: true, why: "Correct." },
       { text: "Monitoring and auditing agent and user activity on an ongoing basis", correct: true, why: "Correct." },
       { text: "Providing the Einstein Trust Layer and zero data retention agreements", correct: false, why: "Incorrect. Those are Salesforce's platform responsibilities." },
-      { text: "Detecting broad toxicity and prompt-injection threats at the platform layer", correct: false, why: "Incorrect. That detection capability is provided by Salesforce." }
+      { text: "Detecting broad toxicity and prompt-injection threats at the platform layer", correct: false, why: "Incorrect. That detection capability is provided by Salesforce." },
+      { text: "Writing and maintaining the platform's prompt-injection detection models", correct: false, why: "Incorrect. Detection is built and maintained by Salesforce." },
+      { text: "Hosting and patching the infrastructure that runs the foundation models", correct: false, why: "Incorrect. Model hosting is Salesforce's and its providers' responsibility." }
     ],
     explanation: "Shared responsibility: Salesforce provides the Trust Layer, detection, and audit logging capabilities; the customer configures permissions, guardrails, and monitors usage.",
     source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model",
@@ -253,7 +261,9 @@ QUESTIONS.push(
       { text: "They include the Einstein Trust Layer and the generative AI audit and feedback trail", correct: true, why: "Correct." },
       { text: "They help mitigate risks such as hallucination, bias, or spreading incorrect information", correct: true, why: "Correct." },
       { text: "They guarantee the agent never gives an incorrect answer under any circumstances", correct: false, why: "Incorrect. Guardrails mitigate risk; they cannot guarantee accuracy." },
-      { text: "They require fine-tuning the underlying LLM on your organization's data", correct: false, why: "Incorrect. Guardrails are configuration and platform controls — no training." }
+      { text: "They require fine-tuning the underlying LLM on your organization's data", correct: false, why: "Incorrect. Guardrails are configuration and platform controls — no training." },
+      { text: "They remove the need to review agent conversations afterward", correct: false, why: "Incorrect. Ongoing review and monitoring remain necessary." },
+      { text: "They automatically fix misconfigured topics and actions", correct: false, why: "Incorrect. Guardrails limit behavior; fixing requires configuration changes." }
     ],
     explanation: "Guardrails = user-defined safeguards (scoped topics/actions, instructions) + Salesforce-managed protections (Trust Layer, audit trail) that keep agents on-task and reduce risk — without guaranteeing perfection.",
     source: "Salesforce: How Does Agentforce Work (Agentforce Guardrails); Data Cloud-Powered Agentforce (AI Guardrails)",
@@ -314,7 +324,9 @@ QUESTIONS.push(
       { text: "Precisely defined inputs and outputs for each action", correct: true, why: "Correct. Undefined outputs cause the agent to invent descriptions." },
       { text: "Non-overlapping subagent scopes with explicit classification descriptions", correct: true, why: "Correct. Distinct boundaries prevent guessing between similar roles." },
       { text: "Making the agent's system prompt as long as possible with every detail", correct: false, why: "Incorrect. Length alone doesn't help — clarity and explicit scope do." },
-      { text: "Adding many similarly-worded topics to increase coverage", correct: false, why: "Incorrect. Similar-sounding topics create ambiguity and misrouting." }
+      { text: "Adding many similarly-worded topics to increase coverage", correct: false, why: "Incorrect. Similar-sounding topics create ambiguity and misrouting." },
+      { text: "Raising the model's temperature so it explores more action options", correct: false, why: "Incorrect. More randomness reduces reliability, it doesn't improve it." },
+      { text: "Renaming actions with generic labels like Process1 and Process2", correct: false, why: "Incorrect. Generic names make action selection more ambiguous." }
     ],
     explanation: "Reliability comes from explicit, non-overlapping instructions, defined IO contracts, and clear scope — not from volume or model guesswork.",
     source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts",

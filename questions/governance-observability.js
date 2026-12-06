@@ -10,7 +10,10 @@ QUESTIONS.push(
       { text: "Prompt text, including the PII-masked prompt where masking applies", correct: true, why: "Correct." },
       { text: "Safety and toxicity scores from Trust Layer processing", correct: true, why: "Correct." },
       { text: "User feedback such as thumbs up/down and accept/modify/decline actions", correct: true, why: "Correct. Feedback complements the audit trail." },
-      { text: "The LLM provider's internal model weights and parameters", correct: false, why: "Incorrect. Audit trails capture interaction data, never provider internals." }
+      { text: "The LLM provider's internal model weights and parameters", correct: false, why: "Incorrect. Audit trails capture interaction data, never provider internals." },
+      { text: "The full text of every LLM response before masking is applied", correct: false, why: "Incorrect. PII is masked before storage, never retained in raw form." },
+      { text: "Billing charges incurred by each generative AI invocation", correct: false, why: "Incorrect. Cost data isn't part of the audit trail." },
+      { text: "The complete source code of the agent's Flows and Apex", correct: false, why: "Incorrect. The trail records interactions, not component source code." }
     ],
     explanation: "Audit and feedback data: prompt IDs, user data, prompt text (masked where applicable), safety/toxicity scores, and user feedback reactions/actions — stored and analyzed in Data 360.",
     source: "Trailhead: Data Cloud-Powered Agentforce (Generative AI Audit and Feedback Trail)",
@@ -206,7 +209,9 @@ QUESTIONS.push(
       { text: "Identifying where to make the agent more resilient, reliable, and effective", correct: true, why: "Correct." },
       { text: "Supporting continuous iteration through the Agentforce lifecycle", correct: true, why: "Correct." },
       { text: "Eliminating the need for the Agentforce Testing Center", correct: false, why: "Incorrect. Testing and monitoring complement each other." },
-      { text: "Guaranteeing the agent never fails in production", correct: false, why: "Incorrect. Monitoring reduces risk; it can't guarantee perfection." }
+      { text: "Guaranteeing the agent never fails in production", correct: false, why: "Incorrect. Monitoring reduces risk; it can't guarantee perfection." },
+      { text: "Replacing the need to write clear agent instructions upfront", correct: false, why: "Incorrect. Monitoring complements good design; it doesn't replace it." },
+      { text: "Auto-correcting prompts every time the agent misroutes a request", correct: false, why: "Incorrect. Monitoring surfaces issues; admins make the fixes." }
     ],
     explanation: "Monitoring's value: real-world trend detection, improvement identification, and continuous lifecycle iteration — alongside (not instead of) testing.",
     source: "Trailhead: Get Started with Agent Monitoring; Salesforce Press Release (continuous iteration)",
@@ -282,7 +287,10 @@ QUESTIONS.push(
       { text: "Audit and Feedback data collection", correct: true, why: "Correct. Trust scores and user feedback feed analytics." },
       { text: "Knowledge/RAG Quality Data and Metrics", correct: true, why: "Correct. Retrieval quality metrics feed the quality category." },
       { text: "Analytics apps for the individual agent types", correct: true, why: "Correct. Part of the setup prerequisites." },
-      { text: "A second production org dedicated to reporting", correct: false, why: "Incorrect. Analytics are collected in Data 360 within your org." }
+      { text: "A second production org dedicated to reporting", correct: false, why: "Incorrect. Analytics are collected in Data 360 within your org." },
+      { text: "A dedicated Einstein GPT license for every reporting user", correct: false, why: "Incorrect. No separate per-user license is part of the collection setup." },
+      { text: "Nightly exports of agent data to an external data warehouse", correct: false, why: "Incorrect. Analytics aggregate in Data 360 inside your org." },
+      { text: "Enabling Shield Platform Encryption on the conversation objects", correct: false, why: "Incorrect. Encryption protects data at rest; it's not a collection prerequisite." }
     ],
     explanation: "Monitoring prerequisites: turn on Session Tracing, Audit and Feedback, and Knowledge/RAG Quality data, plus install the analytics apps. Data is collected per turn/event and aggregated in a unified Data 360 model.",
     source: "Trailhead: Get Started with Agent Monitoring (How Agent Data Is Collected and Stored)",
@@ -298,7 +306,10 @@ QUESTIONS.push(
       { text: "Health — e.g., error rates", correct: true, why: "Correct." },
       { text: "Trust — e.g., instruction adherence rates", correct: true, why: "Correct." },
       { text: "Quality — e.g., knowledge retrieval scores", correct: true, why: "Correct." },
-      { text: "Profit margin per conversation", correct: false, why: "Incorrect. Financial margin is a business metric, not a monitor category." }
+      { text: "Profit margin per conversation", correct: false, why: "Incorrect. Financial margin is a business metric, not a monitor category." },
+      { text: "Compliance — e.g., audits of regulated data handling", correct: false, why: "Incorrect. Not one of the Monitor-phase categories in the guidance." },
+      { text: "Revenue — e.g., deals closed through agent conversations", correct: false, why: "Incorrect. A business outcome metric, not a monitor category." },
+      { text: "Infrastructure — e.g., server uptime in each region", correct: false, why: "Incorrect. Platform uptime isn't an agent monitor category." }
     ],
     explanation: "Monitor-phase categories: effectiveness, usage, quality, health, trust, user satisfaction (Employee Agent), and voice metrics (e.g., interruption rates).",
     source: "Trailhead: Get Started with Agent Monitoring",

@@ -40,7 +40,9 @@ QUESTIONS.push(
       { text: "Client", correct: true, why: "Correct. Maintains the connection and exchanges requests/responses." },
       { text: "Server", correct: true, why: "Correct. Exposes tools, resources, and data." },
       { text: "Broker", correct: false, why: "Incorrect. MCP's defined roles are host, client, and server." },
-      { text: "Quorum", correct: false, why: "Incorrect. Not an MCP concept." }
+      { text: "Quorum", correct: false, why: "Incorrect. Not an MCP concept." },
+      { text: "Orchestrator", correct: false, why: "Incorrect. MCP defines host, client, and server — not this role." },
+      { text: "Proxy", correct: false, why: "Incorrect. Not one of MCP's three defined architecture roles." }
     ],
     explanation: "MCP uses a host/client/server model: the host application connects through clients to servers that expose tools and data.",
     source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration objectives",
@@ -86,7 +88,9 @@ QUESTIONS.push(
       { text: "Standardized ways to expose tools (MCP) and delegate to agents (A2A)", correct: true, why: "Correct." },
       { text: "Ecosystem growth — new tools and agents become usable through the same interfaces", correct: true, why: "Correct." },
       { text: "Automatic removal of all security governance", correct: false, why: "Incorrect. Governance remains essential with open standards." },
-      { text: "Replacement of the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections operate independently." }
+      { text: "Replacement of the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections operate independently." },
+      { text: "Immunity from prompt injection because messages follow a standard", correct: false, why: "Incorrect. Standards don't remove attack risk; governance still applies." },
+      { text: "Zero-configuration discovery of every tool in the ecosystem", correct: false, why: "Incorrect. Registration and allowlisting still govern what agents can use." }
     ],
     explanation: "Open protocols deliver interoperability and ecosystem benefits — while security governance and the Trust Layer remain the customer's and Salesforce's respective responsibilities.",
     source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
@@ -132,7 +136,9 @@ QUESTIONS.push(
       { text: "Cross-org or cross-vendor agent collaboration", correct: true, why: "Correct." },
       { text: "Handing off a conversation to another agent that continues the reasoning", correct: true, why: "Correct. Testable via the Testing API." },
       { text: "Looking up a value in an external database", correct: false, why: "Incorrect. A deterministic lookup is a tool operation — MCP territory." },
-      { text: "Calling a fixed REST endpoint with known parameters", correct: false, why: "Incorrect. Fixed-function calls are tools, not reasoning delegation." }
+      { text: "Calling a fixed REST endpoint with known parameters", correct: false, why: "Incorrect. Fixed-function calls are tools, not reasoning delegation." },
+      { text: "Running a scheduled data sync between two orgs nightly", correct: false, why: "Incorrect. Scheduled sync is integration automation, not agent reasoning." },
+      { text: "Rendering a PDF report from known template data", correct: false, why: "Incorrect. Deterministic document generation is a tool operation." }
     ],
     explanation: "Tool-vs-agent rule: deterministic operations (lookups, fixed API calls) → MCP tools; tasks needing another agent's reasoning/handoff → A2A.",
     source: "Agentforce interoperability guidance; Salesforce Developers: Agentforce Testing API (multi-agent handoff scenarios)",
@@ -163,7 +169,9 @@ QUESTIONS.push(
       { text: "Servers expose tools that, once registered and allowlisted, become agent actions", correct: true, why: "Correct." },
       { text: "Admins govern which MCP servers and tools are allowed", correct: true, why: "Correct." },
       { text: "It delegates reasoning to other agents across vendors", correct: false, why: "Incorrect. That's A2A — MCP handles tools/data." },
-      { text: "It stores customer data inside the LLM", correct: false, why: "Incorrect. Zero data retention and Trust Layer protections apply." }
+      { text: "It stores customer data inside the LLM", correct: false, why: "Incorrect. Zero data retention and Trust Layer protections apply." },
+      { text: "It requires each agent to run its own copy of the model", correct: false, why: "Incorrect. MCP connects to tools; models are hosted by providers." },
+      { text: "It replaces Flows and Apex as the only customization option", correct: false, why: "Incorrect. MCP complements the existing agent action types." }
     ],
     explanation: "MCP summary: open standard, host/client/server, allowlisted server tools become actions, admin-governed — and distinct from A2A's reasoning delegation.",
     source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration",
@@ -269,7 +277,9 @@ QUESTIONS.push(
       { text: "A2A delegates work to another reasoning agent", correct: true, why: "Correct." },
       { text: "Both are open standards promoting interoperability", correct: true, why: "Correct." },
       { text: "MCP is used for agent-to-agent delegation", correct: false, why: "Incorrect. That's A2A's role." },
-      { text: "A2A exposes database tables as tools", correct: false, why: "Incorrect. Tool/data exposure is MCP's domain." }
+      { text: "A2A exposes database tables as tools", correct: false, why: "Incorrect. Tool/data exposure is MCP's domain." },
+      { text: "MCP and A2A are the same protocol under different names", correct: false, why: "Incorrect. They solve different problems: tools vs. delegation." },
+      { text: "A2A is a proprietary Salesforce-only protocol", correct: false, why: "Incorrect. A2A is an open standard, not proprietary." }
     ],
     explanation: "One-line summary: MCP = tools & data connectivity; A2A = reasoning delegation between agents; both open standards.",
     source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
