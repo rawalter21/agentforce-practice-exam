@@ -151,6 +151,15 @@ const CATEGORY_META = {
       const src = document.createElement("div");
       src.className = "source";
       src.textContent = "Source: " + q.source;
+      if (q.sourceUrl) {
+        const link = document.createElement("a");
+        link.href = q.sourceUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View source";
+        src.appendChild(document.createTextNode(" — "));
+        src.appendChild(link);
+      }
       card.appendChild(src);
 
       listEl.appendChild(card);

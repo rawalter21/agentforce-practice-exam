@@ -12,7 +12,8 @@ const QUESTIONS = [
       { text: "Sales Work Summaries", correct: false, why: "Incorrect. Work Summary templates generate opportunity work summaries for sales users — they are not used to populate a Case field." }
     ],
     explanation: "Field Generation prompt templates write AI-generated content directly into a specified field on a specified object. Use Flex when you need multiple objects, free-text inputs, or richer context.",
-    source: "Trailhead: Quick Start — Prompt Builder; exam objective 'considerations for using a prompt template type such as field generation and flex types'"
+    source: "Trailhead: Quick Start — Prompt Builder; exam objective 'considerations for using a prompt template type such as field generation and flex types'",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/projects/quick-start-prompt-builder/get-started-with-prompt-builder"
   },
   {
     id: "pe2",
@@ -27,7 +28,8 @@ const QUESTIONS = [
       { text: "Model Fine-Tune", correct: false, why: "Incorrect. Fine-tuning LLMs is explicitly outside the Agentforce Specialist scope — Prompt Builder does not offer a fine-tuning template type." }
     ],
     explanation: "Prompt Builder offers three families: Field Generation, Flex, and Standard templates (scoped use cases like Einstein Service Replies, Work Summaries, Sales Coaching, Sales Pitch).",
-    source: "Trailhead: Create and Optimize Prompt Templates for AI"
+    source: "Trailhead: Create and Optimize Prompt Templates for AI",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
   },
   {
     id: "pe3",
@@ -41,7 +43,8 @@ const QUESTIONS = [
       { text: "Nothing — edits apply immediately in production", correct: false, why: "Incorrect. Active templates are protected by versioning; edits must be saved as a new version and activated." }
     ],
     explanation: "Prompt templates support version control. If you begin editing an active template, you must save it as a new version (or new template) to test the changes, then activate the version you want live.",
-    source: "Trailhead: Custom Service Agents with Prompt Builder and Agentforce; Prompt Builder whitepaper 'Lifecycle of a Prompt Template'"
+    source: "Trailhead: Custom Service Agents with Prompt Builder and Agentforce; Prompt Builder whitepaper 'Lifecycle of a Prompt Template'",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/refine-your-prompt-template-for-accurate-agent-replies"
   },
   {
     id: "pe4",
@@ -55,7 +58,8 @@ const QUESTIONS = [
       { text: "Switch to a larger LLM", correct: false, why: "Incorrect. The root cause is missing grounding data and missing rules, not model capability." }
     ],
     explanation: "Ground prompts with the right data (a filtered flow returning only open cases, rather than a related list that returns the first five cases regardless of status) and make the business rules explicit in the prompt (Tier 0 when there are no open cases).",
-    source: "Trailhead: Coral Cloud Resorts — Optimize Agent Replies with Effective Prompt Templates"
+    source: "Trailhead: Coral Cloud Resorts — Optimize Agent Replies with Effective Prompt Templates",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/refine-your-prompt-template-for-accurate-agent-replies"
   },
   {
     id: "pe5",
@@ -70,7 +74,8 @@ const QUESTIONS = [
       { text: "Rely on the LLM to infer business rules not written in the prompt", correct: false, why: "Incorrect. A core troubleshooting guideline: don't rely on the LLM to infer business rules — state them directly." }
     ],
     explanation: "Strong, explicit guardrail language, length limits, examples, section separators (###), and null-safe defaults are best practices. Ambiguous softening words and implied rules are anti-patterns.",
-    source: "Trailhead: Customizing Agentforce SDR (guardrail language); Agent Behavior Troubleshooting in Agentforce"
+    source: "Trailhead: Customizing Agentforce SDR (guardrail language); Agent Behavior Troubleshooting in Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-sdr-setup-and-customization/customize-agentforce-sdr"
   },
   {
     id: "pe6",
@@ -84,7 +89,8 @@ const QUESTIONS = [
       { text: "It removes the need to activate the template", correct: false, why: "Incorrect. Templates must still be activated before they can be used by agents, flows, or other features." }
     ],
     explanation: "Prompt templates with merge fields merge data (fields, related lists, flow outputs, Data 360 data) into a reusable prompt each time it runs — that grounding is what makes responses specific and personalized.",
-    source: "Trailhead: Maximize Generative AI with Prompt Templates; Prompt Builder whitepaper"
+    source: "Trailhead: Maximize Generative AI with Prompt Templates; Prompt Builder whitepaper",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/projects/quick-start-prompt-builder/get-started-with-prompt-builder"
   },
   {
     id: "pe7",
@@ -99,7 +105,8 @@ const QUESTIONS = [
       { text: "Automatic fine-tuning of foundation models on customer data", correct: false, why: "Incorrect. The opposite is true — zero data retention means customer data is not used to train models, and fine-tuning is out of scope." }
     ],
     explanation: "Trust Layer features include zero data retention, toxicity/prompt-injection detection, secure data retrieval and dynamic grounding, data masking (for embedded gen AI features), and the audit trail — never model training on customer data.",
-    source: "Salesforce Help: The Einstein Trust Layer; Agentforce Privacy FAQ"
+    source: "Salesforce Help: The Einstein Trust Layer; Agentforce Privacy FAQ",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
   },
   {
     id: "pe8",
@@ -113,7 +120,8 @@ const QUESTIONS = [
       { text: "It replaces the need to configure field-level security on the agent user", correct: false, why: "Incorrect. Customers remain responsible for profiles, permission sets, and FLS — masking is not a security substitute." }
     ],
     explanation: "A common exam trap: data masking applies to embedded gen AI features (e.g., Service Replies) but is disabled for Agentforce agents. For agents, protect data with permission-based grounding and least-privilege configuration.",
-    source: "Salesforce Help: Data Masking in the Einstein Trust Layer; Agentforce Privacy FAQ; Well-Architected: Trust for the Agentic Enterprise"
+    source: "Salesforce Help: Data Masking in the Einstein Trust Layer; Agentforce Privacy FAQ; Well-Architected: Trust for the Agentic Enterprise",
+    sourceUrl: "https://architect.salesforce.com/docs/architect/well-architected/guide/agentic-enterprise-trust.html"
   },
   {
     id: "pe9",
@@ -127,7 +135,8 @@ const QUESTIONS = [
       { text: "Field Generation cannot use any CRM data", correct: false, why: "Incorrect. Field Generation is grounded in CRM data from one object — it just can't combine multiple objects and free-text inputs." }
     ],
     explanation: "Field Generation = one object → one field. Flex = multiple objects + free-text inputs + data models, ideal for adaptive, context-rich responses like interactive chat.",
-    source: "Trailhead: Craft an Effective Prompt Template (Select the Right Prompt Template)"
+    source: "Trailhead: Craft an Effective Prompt Template (Select the Right Prompt Template)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
   },
   {
     id: "pe10",
@@ -142,7 +151,8 @@ const QUESTIONS = [
       { text: "Prompting the LLM to 'remember' the company's policies from training data", correct: false, why: "Incorrect. Third-party LLMs don't know your private business data, and fine-tuning on customer data is out of scope and contrary to zero data retention." }
     ],
     explanation: "Grounding techniques include merge fields, related lists, flow inputs, and Data 360 retrievers (RAG via Agentforce Data Library). The LLM cannot know your org's private data otherwise.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; Prompt Builder whitepaper; exam objective 'identify the appropriate grounding technique'"
+    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; Prompt Builder whitepaper; exam objective 'identify the appropriate grounding technique'",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
   {
     id: "pe11",
@@ -156,7 +166,8 @@ const QUESTIONS = [
       { text: "Ask users to phrase their requests as JSON", correct: false, why: "Incorrect. Agents are designed to handle natural language; this is not a remedy." }
     ],
     explanation: "Troubleshooting guidance: check filters, missing context variables, and permissions first, then remember prompting issues are the most frequent cause — be explicit, avoid inference, define scope and outputs clearly.",
-    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts"
+    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
   {
     id: "pe12",
@@ -170,7 +181,8 @@ const QUESTIONS = [
       { text: "Only in sandboxes, for testing purposes", correct: false, why: "Incorrect. Trust Layer protections apply in production orgs as well." }
     ],
     explanation: "The Trust Layer is a sequence of gateways between your org and the LLM: secure retrieval, grounding, safety/detection, audit trail, and contractual zero data retention at inference time.",
-    source: "Trailhead: Meet the Einstein Trust Layer; Salesforce Help: Agentforce Security and the Shared Responsibility Model"
+    source: "Trailhead: Meet the Einstein Trust Layer; Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
   },
 
   // ============ AI AGENTS ============
@@ -186,7 +198,8 @@ const QUESTIONS = [
       { text: "Queues and assignment rules", correct: false, why: "Incorrect. Routing constructs for records — not agent composition." }
     ],
     explanation: "Agent configuration centers on topics (what kinds of requests the agent handles) and actions (what it can execute — flows, Apex, prompt templates), plus instructions, scope, and guardrails.",
-    source: "Exam guide: AI Agents (35%) — 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'; Agentforce overview"
+    source: "Exam guide: AI Agents (35%) — 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'; Agentforce overview",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa2",
@@ -200,7 +213,8 @@ const QUESTIONS = [
       { text: "The LLM provider's context", correct: false, why: "Incorrect. External LLMs have no access to your org's data model; grounding happens on the Salesforce side under user permissions." }
     ],
     explanation: "Agent actions enforce the executing user's permissions, field-level security, and sharing rules (secure data retrieval). Customers remain responsible for least-privilege configuration of the agent user.",
-    source: "Exam guide: 'Explain the security context in which the agent is actually running'; Salesforce Help: Agentforce Security and the Shared Responsibility Model"
+    source: "Exam guide: 'Explain the security context in which the agent is actually running'; Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
     id: "aa3",
@@ -215,7 +229,8 @@ const QUESTIONS = [
       { text: "Direct SQL against the org database", correct: false, why: "Incorrect. Agents don't execute raw SQL; data access goes through platform-permissioned actions and Data 360 retrieval." }
     ],
     explanation: "Standard actions (CRUD, etc.) plus custom actions built from Flows, Apex, or prompt templates make up the agent action catalog.",
-    source: "Exam guide: 'standard Agent actions, and custom Agent actions'; Trailhead: Agent Actions — Enhance Your Prompt Skills Today"
+    source: "Exam guide: 'standard Agent actions, and custom Agent actions'; Trailhead: Agent Actions — Enhance Your Prompt Skills Today",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/bring-your-prompt-to-life-with-agent-actions"
   },
   {
     id: "aa4",
@@ -229,7 +244,8 @@ const QUESTIONS = [
       { text: "The agent must bypass sharing rules to be useful", correct: false, why: "Incorrect. Sharing enforcement is a core platform guarantee; bypassing it is neither possible nor desirable." }
     ],
     explanation: "The security context objective covers exactly this: understand who/what the agent runs as (including guest users) and constrain permissions so actions never expose data beyond that identity's access.",
-    source: "Exam guide: 'Explain the security context in which the agent is actually running, and how it impacts agent action execution'"
+    source: "Exam guide: 'Explain the security context in which the agent is actually running, and how it impacts agent action execution'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa5",
@@ -243,7 +259,8 @@ const QUESTIONS = [
       { text: "Deploying prompt templates from sandbox to production", correct: false, why: "Incorrect. Deployment uses change sets or Dev Hub-based migration tools, not Testing Center." }
     ],
     explanation: "Agentforce Testing Center is the tool for testing agents — creating simulated conversations and evaluating whether the agent behaves as expected before going live.",
-    source: "Exam guide: 'test an agent in Agentforce Testing Center'; Salesforce AI certification skills overview"
+    source: "Exam guide: 'test an agent in Agentforce Testing Center'; Salesforce AI certification skills overview",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
   },
   {
     id: "aa6",
@@ -257,7 +274,8 @@ const QUESTIONS = [
       { text: "Increasing the agent's temperature setting", correct: false, why: "Incorrect. Temperature is not an Agentforce configuration concept here and would not create deterministic routing." }
     ],
     explanation: "Hybrid reasoning: Agent Script gives you deterministic mechanisms — if/then conditions, filters, variables, transitions — while the Atlas engine handles natural-language reasoning. Canvas view and Script View edit the same underlying script.",
-    source: "Exam guide: 'hybrid reasoning... Agent Script functions in Canvas and Script View'; 'manage deterministic behavior using filters, variables, and template expressions'"
+    source: "Exam guide: 'hybrid reasoning... Agent Script functions in Canvas and Script View'; 'manage deterministic behavior using filters, variables, and template expressions'",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-26/maintain-your-agentforce-specialist-certification-for-summer-26"
   },
   {
     id: "aa7",
@@ -271,7 +289,8 @@ const QUESTIONS = [
       { text: "When the agent needs more topics", correct: false, why: "Incorrect. Topic configuration is done in Agentforce Builder, not via API." }
     ],
     explanation: "The exam objective 'identify when it's appropriate to use Agent API' points to programmatic access: connecting agents to external apps, systems, or channels beyond the standard offerings.",
-    source: "Exam guide: AI Agents section — 'Given a scenario, identify when it's appropriate to use Agent API'"
+    source: "Exam guide: AI Agents section — 'Given a scenario, identify when it's appropriate to use Agent API'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa8",
@@ -286,7 +305,8 @@ const QUESTIONS = [
       { text: "Direct telnet access to the Atlas engine", correct: false, why: "Incorrect. Not a real integration channel." }
     ],
     explanation: "Channels include digital experience (Experience Cloud), Slack, email, voice, and the Agent API for external apps — the exam asks you to explain connecting agents to each.",
-    source: "Exam guide: 'Explain the process for connecting agents to various channels such as digital experience, email, voice, and Slack'"
+    source: "Exam guide: 'Explain the process for connecting agents to various channels such as digital experience, email, voice, and Slack'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa9",
@@ -300,7 +320,8 @@ const QUESTIONS = [
       { text: "It replaces the need for topics and actions", correct: false, why: "Incorrect. A Data Library grounds knowledge; topics/actions still define the agent's job structure." }
     ],
     explanation: "Adding a Data Library (Knowledge, files, or web search) automatically provisions chunking, indexing, and a retriever, enabling RAG-grounded, more accurate responses.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; exam guide Data 360 section"
+    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG; exam guide Data 360 section",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
   {
     id: "aa10",
@@ -314,7 +335,8 @@ const QUESTIONS = [
       { text: "Instruct users to always start a new conversation for each topic", correct: false, why: "Incorrect. This shifts the burden to users and doesn't address the configuration flaw." }
     ],
     explanation: "Agent routing troubleshooting: keep subagent roles distinct and non-overlapping, be explicit, avoid inference and pronoun ambiguity, and remember the classification description is what routes the request.",
-    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts"
+    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
   {
     id: "aa11",
@@ -328,7 +350,8 @@ const QUESTIONS = [
       { text: "A Personal Seller Agent (PSA)", correct: false, why: "Incorrect. PSAs are a different, customer-facing sales-concierge offering — not an internal rep-assistant use case." }
     ],
     explanation: "Employee agents are for internal-facing work (sales coaching, internal research); Service agents handle customer interactions. Choosing correctly matters for licensing, channels, and security context.",
-    source: "Exam guide: 'Given a scenario, identify when to use an Employee or Service agent'"
+    source: "Exam guide: 'Given a scenario, identify when to use an Employee or Service agent'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa12",
@@ -343,7 +366,8 @@ const QUESTIONS = [
       { text: "Detecting broad toxicity and prompt-injection threats at the platform layer", correct: false, why: "Incorrect. That detection capability is provided by Salesforce's Trust Layer." }
     ],
     explanation: "Shared responsibility: Salesforce provides the Trust Layer, detection, and audit logging capabilities; the customer configures permissions, guardrails, and monitors usage.",
-    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model"
+    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
     id: "aa13",
@@ -357,7 +381,8 @@ const QUESTIONS = [
       { text: "SOQL Federation", correct: false, why: "Incorrect. Not a real protocol; SOQL queries data, it doesn't delegate agent work." }
     ],
     explanation: "Multi-agent interoperability: MCP connects agents to tools/data; A2A lets agents delegate to other reasoning agents — even across organizations and vendors.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce interoperability documentation"
+    source: "Exam guide: Multi-Agent Orchestration; Agentforce interoperability documentation",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa14",
@@ -371,7 +396,8 @@ const QUESTIONS = [
       { text: "It enforces the org's password policies", correct: false, why: "Incorrect. Unrelated to identity management." }
     ],
     explanation: "The Atlas reasoning engine understands requests, plans, invokes relevant actions, and reflects on outcomes — the core of how an Agentforce agent works.",
-    source: "Exam guide: 'Explain how an agent works'; Trailhead: Review AI Agents"
+    source: "Exam guide: 'Explain how an agent works'; Trailhead: Review AI Agents",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa15",
@@ -385,7 +411,8 @@ const QUESTIONS = [
       { text: "Testing Center blocks production actions", correct: false, why: "Incorrect. Testing Center is a separate testing surface; this is a live user scenario." }
     ],
     explanation: "A classic exam scenario: the agent respects the running user's permissions and sharing rules, so an admin-only flow that works for the builder can fail for end users through the agent.",
-    source: "Exam guide: security context objective; Trailhead: Agent Behavior Troubleshooting"
+    source: "Exam guide: security context objective; Trailhead: Agent Behavior Troubleshooting",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
 
   // ============ DATA 360 FUNDAMENTALS ============
@@ -401,7 +428,8 @@ const QUESTIONS = [
       { text: "Encrypting sensitive data before it reaches the LLM", correct: false, why: "Incorrect. Encryption/masking is a Trust Layer concern; chunking is a data-preparation step for search." }
     ],
     explanation: "RAG pipeline: connect (ingest) → chunk → vectorize → index. Chunking breaks text into meaningful units so the search index can retrieve targeted, relevant passages.",
-    source: "Trailhead: Agentforce Data Library Basics; Master Search Index Configurations for Effective Data Management"
+    source: "Trailhead: Agentforce Data Library Basics; Master Search Index Configurations for Effective Data Management",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data"
   },
   {
     id: "d360b",
@@ -415,7 +443,8 @@ const QUESTIONS = [
       { text: "Enriched search index — it replaces keyword matching entirely", correct: false, why: "Incorrect. Enrichment adds metadata/question chunks to boost retrieval accuracy; it isn't a replacement for keyword search, and hybrid is the direct fix here." }
     ],
     explanation: "Data 360 supports vector, hybrid, and enriched indexes. Hybrid = vector + keyword with a fusion ranker — the recommended choice when exact terms and domain vocabulary matter.",
-    source: "Trailhead: Search Index Types in Data 360; Optimize Hybrid Search for RAG Use Cases; Explore RAG Best Practices"
+    source: "Trailhead: Search Index Types in Data 360; Optimize Hybrid Search for RAG Use Cases; Explore RAG Best Practices",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
   },
   {
     id: "d360c",
@@ -429,7 +458,8 @@ const QUESTIONS = [
       { text: "A larger vector data store", correct: false, why: "Incorrect. Storage size doesn't change retriever scope." }
     ],
     explanation: "Individual retriever = one search index; ensemble retriever = multiple indexes/sources. Each Agentforce Data Library also gets its own retriever automatically.",
-    source: "Trailhead: Advanced RAG with Data 360 and Agentforce — Create a Search Index, Retriever, and Prompt Template"
+    source: "Trailhead: Advanced RAG with Data 360 and Agentforce — Create a Search Index, Retriever, and Prompt Template",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/create-a-search-index-retriever-and-prompt-template"
   },
   {
     id: "d360d",
@@ -443,7 +473,8 @@ const QUESTIONS = [
       { text: "The agent automatically gets a new topic", correct: false, why: "Incorrect. Data Libraries ground knowledge; they don't create topics or actions by themselves (a standard action wires the retriever in)." }
     ],
     explanation: "Adding a Data Library (Knowledge, files, or web search) automatically creates the data stream, chunked/vectorized search index, and retriever with defaults — a ready-to-use RAG pipeline you can fine-tune.",
-    source: "Trailhead: Enhance AI Performance with Real-World Data Insights; Data Cloud-Powered Agentforce"
+    source: "Trailhead: Enhance AI Performance with Real-World Data Insights; Data Cloud-Powered Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data"
   },
   {
     id: "d360e",
@@ -458,7 +489,8 @@ const QUESTIONS = [
       { text: "Full-text SQL index", correct: false, why: "Incorrect. Not a Data 360 search index type." }
     ],
     explanation: "Data 360 search index types: vector, hybrid, and enriched (an enhancement layer that adds metadata/question chunks).",
-    source: "Trailhead: Understanding Search Index Types in Data 360"
+    source: "Trailhead: Understanding Search Index Types in Data 360",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
   },
   {
     id: "d360f",
@@ -472,7 +504,8 @@ const QUESTIONS = [
       { text: "Return search results to the user without any LLM generation", correct: false, why: "Incorrect. Retrieved content grounds the prompt; the LLM still generates the final response." }
     ],
     explanation: "RAG runtime: retriever invoked with the query → relevant content pulled from the index → prompt populated with that content → LLM generates the grounded response.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG (RAG detailed runtime flow)"
+    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG (RAG detailed runtime flow)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
 
   // ============ TESTING, DEPLOYMENT & MAINTENANCE ============
@@ -489,7 +522,8 @@ const QUESTIONS = [
       { text: "It deploys agents between orgs", correct: false, why: "Incorrect. Deployment uses change sets, DevOps Center, or the Salesforce CLI — not the Testing Center." }
     ],
     explanation: "Testing Center: sandbox-only, CSV- or AI-generated test cases, evaluates expected subagents/actions/responses, supports batch runs. It validates behavior — it does not deploy anything.",
-    source: "Trailhead: Set Up Testing Criteria; Understanding Trust in Agentforce Testing Methods; Salesforce press release (Nov 2024)"
+    source: "Trailhead: Set Up Testing Criteria; Understanding Trust in Agentforce Testing Methods; Salesforce press release (Nov 2024)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/set-up-testing-criteria"
   },
   {
     id: "tdm2",
@@ -503,7 +537,8 @@ const QUESTIONS = [
       { text: "You must contact Salesforce Support to enable the flows", correct: false, why: "Incorrect. Activation is a normal admin task in the target org." }
     ],
     explanation: "Deployment gotcha: change-set-deployed flows land inactive by design. Activate each flow in production and verify the correct version is active.",
-    source: "Trailhead: Deploy an AI Agent with Agentforce; deployment considerations (aiexamcenter overview)"
+    source: "Trailhead: Deploy an AI Agent with Agentforce; deployment considerations (aiexamcenter overview)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
   {
     id: "tdm3",
@@ -517,7 +552,8 @@ const QUESTIONS = [
       { text: "Agentforce Testing Center", correct: false, why: "Incorrect. Testing Center runs test suites; it is not a deployment tool." }
     ],
     explanation: "Agent metadata (agents, prompt templates, flows, Apex, permission sets) moves with standard tools: change sets, DevOps Center, or Salesforce CLI — deploy them as coherent packages with all dependencies.",
-    source: "Trailhead: Update Agentforce Concepts; Deploy an AI Agent with Agentforce"
+    source: "Trailhead: Update Agentforce Concepts; Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
   },
   {
     id: "tdm4",
@@ -531,7 +567,8 @@ const QUESTIONS = [
       { text: "Whatever user happens to be logged into the channel", correct: false, why: "Incorrect. Channel visitors (often guests) don't carry org permissions; a dedicated agent user is configured for the agent." }
     ],
     explanation: "Pre-deployment checklist: the agent user exists with the right (minimal) permissions, and permission sets are deployed and assigned in the target org.",
-    source: "Trailhead: Deploy an AI Agent with Agentforce (Before You Deploy checklist)"
+    source: "Trailhead: Deploy an AI Agent with Agentforce (Before You Deploy checklist)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
   {
     id: "tdm5",
@@ -545,7 +582,8 @@ const QUESTIONS = [
       { text: "Production enforces stricter toxicity masking that rewrites prompts", correct: false, why: "Incorrect. Trust Layer behavior is consistent across org types and masking is disabled for agents anyway." }
     ],
     explanation: "Deployment gotcha: verify model selection and configuration (temperature, etc.) in the target org — inconsistent model config is a top cause of sandbox-vs-production output differences.",
-    source: "Deployment considerations for AI-201 (aiexamcenter.com overview of official guidance)"
+    source: "Deployment considerations for AI-201 (aiexamcenter.com overview of official guidance)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
 
   // ============ GOVERNANCE & OBSERVABILITY ============
@@ -562,7 +600,8 @@ const QUESTIONS = [
       { text: "Profit margin per conversation", correct: false, why: "Incorrect. Financial margin is a business metric, not an Agentforce monitoring category." }
     ],
     explanation: "Monitor-phase categories: effectiveness, usage, quality, health, trust, user satisfaction (Employee Agent), and voice metrics (e.g., interruption rates).",
-    source: "Trailhead: Get Started with Agent Monitoring"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov2",
@@ -576,7 +615,8 @@ const QUESTIONS = [
       { text: "Agentforce Testing Center run history", correct: false, why: "Incorrect. Testing Center history covers test runs in sandboxes, not live production conversations." }
     ],
     explanation: "Investigating a specific conversation = session tracing. Observing trends across conversations = Agentforce Analytics; cost = Digital Wallet.",
-    source: "Trailhead: Get Started with Agent Monitoring (session tracing data source)"
+    source: "Trailhead: Get Started with Agent Monitoring (session tracing data source)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov3",
@@ -590,7 +630,8 @@ const QUESTIONS = [
       { text: "Field History Tracking", correct: false, why: "Incorrect. Field tracking monitors record field changes, unrelated to agent utterances." }
     ],
     explanation: "Quality vs cost: Utterance Analysis answers 'what are users asking and are we handling it'; Digital Wallet answers 'what is it costing'.",
-    source: "AI-201 testing/observability overview; Salesforce press release: Agentforce Analytics and Utterance Analysis"
+    source: "AI-201 testing/observability overview; Salesforce press release: Agentforce Analytics and Utterance Analysis",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
   {
     id: "gov4",
@@ -605,7 +646,8 @@ const QUESTIONS = [
       { text: "A second production org for reporting", correct: false, why: "Incorrect. Analytics data is collected and aggregated in Data 360 within your org — no extra org needed." }
     ],
     explanation: "Monitoring prerequisites: turn on Session Tracing, Audit and Feedback, and Knowledge/RAG Quality data, plus install the analytics apps. Data is collected per turn/event and aggregated in a unified Data 360 model.",
-    source: "Trailhead: Get Started with Agent Monitoring (How Agent Data Is Collected and Stored)"
+    source: "Trailhead: Get Started with Agent Monitoring (How Agent Data Is Collected and Stored)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
 
   // ============ MULTI-AGENT ORCHESTRATION ============
@@ -621,7 +663,8 @@ const QUESTIONS = [
       { text: "Search index chunks", correct: false, why: "Incorrect. Indexing is a Data 360 RAG concept, unrelated to MCP." }
     ],
     explanation: "MCP architecture: host (agent platform), client, server (external tools/data). Admins govern which servers/tools are allowed; approved tools become callable agent actions.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation"
+    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "ma2",
@@ -635,7 +678,8 @@ const QUESTIONS = [
       { text: "When the task requires fine-tuning a model", correct: false, why: "Incorrect. Neither MCP nor A2A involves model fine-tuning." }
     ],
     explanation: "Multi-agent orchestration rule of thumb: use MCP to connect tools and data; use A2A when you need to delegate to another reasoning agent — including third-party or cross-org agents.",
-    source: "Exam guide: Multi-Agent Orchestration (5%); Agentforce interoperability documentation"
+    source: "Exam guide: Multi-Agent Orchestration (5%); Agentforce interoperability documentation",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "ma3",
@@ -650,7 +694,8 @@ const QUESTIONS = [
       { text: "Quorum", correct: false, why: "Incorrect. Not an MCP concept." }
     ],
     explanation: "MCP uses a host/client/server model: the host application connects through clients to servers that expose tools and data.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration objectives"
+    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration objectives",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
 
   // ============ AI AGENTS (additional) ============
@@ -666,7 +711,8 @@ const QUESTIONS = [
       { text: "A higher-priority topic", correct: false, why: "Incorrect. Topic priority influences classification, not hard availability conditions." }
     ],
     explanation: "The exam objectives call out managing deterministic behavior with filters, variables, and template expressions — use these for hard rules instead of hoping the LLM follows prose.",
-    source: "Exam guide: 'manage deterministic behavior for the agent using mechanisms like filters, variables, and template expressions'"
+    source: "Exam guide: 'manage deterministic behavior for the agent using mechanisms like filters, variables, and template expressions'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "aa17",
@@ -681,7 +727,8 @@ const QUESTIONS = [
       { text: "They require fine-tuning the underlying LLM on your data", correct: false, why: "Incorrect. Guardrails are configuration and platform controls — no model training is involved." }
     ],
     explanation: "Guardrails = user-defined safeguards (scoped topics/actions, instructions) + Salesforce-managed protections (Trust Layer, audit trail) that keep agents on-task and reduce risk — without guaranteeing perfection.",
-    source: "Salesforce: How Does Agentforce Work (Agentforce Guardrails); Data Cloud-Powered Agentforce (AI Guardrails)"
+    source: "Salesforce: How Does Agentforce Work (Agentforce Guardrails); Data Cloud-Powered Agentforce (AI Guardrails)",
+    sourceUrl: "https://www.salesforce.com/agentforce/how-it-works/"
   },
   {
     id: "aa18",
@@ -695,7 +742,8 @@ const QUESTIONS = [
       { text: "Five separate standard actions the user triggers manually", correct: false, why: "Incorrect. That removes the automation entirely." }
     ],
     explanation: "Match the mechanism to the need: deterministic, validated processes belong in Flows/Apex actions; LLM reasoning and prompt templates belong where flexibility and language generation help.",
-    source: "Agentforce action design guidance; Prompt Builder whitepaper (complex logic into bounded, callable units)"
+    source: "Agentforce action design guidance; Prompt Builder whitepaper (complex logic into bounded, callable units)",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
   },
   {
     id: "aa19",
@@ -709,7 +757,8 @@ const QUESTIONS = [
       { text: "Grant the agent user the System Administrator profile", correct: false, why: "Incorrect. Least privilege applies; admin profile is always the wrong answer." }
     ],
     explanation: "Shared responsibility: customers enable human-in-the-loop for custom actions and enforce least privilege; Salesforce provides the Trust Layer and detection capabilities.",
-    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model"
+    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
     id: "aa20",
@@ -723,7 +772,8 @@ const QUESTIONS = [
       { text: "The Trust Layer deletes the conversation", correct: false, why: "Incorrect. Zero data retention means the provider doesn't store data; it isn't a conversation-deletion feature." }
     ],
     explanation: "Scope + guardrails keep agents on-task: requests outside configured topics are blocked or redirected rather than answered.",
-    source: "Salesforce: How Does Agentforce Work (guardrails block off-topic conversations)"
+    source: "Salesforce: How Does Agentforce Work (guardrails block off-topic conversations)",
+    sourceUrl: "https://www.salesforce.com/agentforce/how-it-works/"
   },
   {
     id: "aa21",
@@ -738,7 +788,8 @@ const QUESTIONS = [
       { text: "Adding many similarly-worded topics to increase coverage", correct: false, why: "Incorrect. Similar-sounding topics/subagents create ambiguity and misrouting." }
     ],
     explanation: "Reliability comes from explicit, non-overlapping instructions, defined IO contracts, and clear scope — not from volume or model guesswork.",
-    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts"
+    source: "Trailhead: Diagnose and Fix Agent Routing, Context, and Prompts",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
   {
     id: "aa22",
@@ -752,7 +803,8 @@ const QUESTIONS = [
       { text: "There is no difference; the terms are interchangeable", correct: false, why: "Incorrect. They are distinct building blocks with distinct roles." }
     ],
     explanation: "Agent composition: topics (scope/classification of work + instructions) contain actions (flows, Apex, prompt templates, standard actions) that do the executable work.",
-    source: "Exam guide: 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'"
+    source: "Exam guide: 'select and configure standard topics, custom topics, standard Agent actions, and custom Agent actions'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
 
   // ============ PROMPT ENGINEERING (additional) ============
@@ -769,7 +821,8 @@ const QUESTIONS = [
       { text: "As a replacement for the Einstein Trust Layer", correct: false, why: "Incorrect. The Trust Layer is a security/privacy layer that all these calls pass through — templates don't replace it." }
     ],
     explanation: "Activated templates plug into the flow of work: Agentforce actions, Flows, Apex, LWC, and field generation. Every invocation still passes through the Trust Layer.",
-    source: "Prompt Builder whitepaper: 'Activate prompts in the flow of work' (Email, LWC, Apex, Flow, Field, C360, Agentforce)"
+    source: "Prompt Builder whitepaper: 'Activate prompts in the flow of work' (Email, LWC, Apex, Flow, Field, C360, Agentforce)",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
   },
   {
     id: "pe14",
@@ -783,7 +836,8 @@ const QUESTIONS = [
       { text: "Increase the template's temperature", correct: false, why: "Incorrect. Temperature affects generation randomness, not data retrieval." }
     ],
     explanation: "Related lists are convenient but limited (first few records, no status filtering). Flows provide filtered, precise grounding — the recommended approach when you need specific records.",
-    source: "Trailhead: Coral Cloud Resorts — Refine Your Prompt Template for Accurate Agent Replies"
+    source: "Trailhead: Coral Cloud Resorts — Refine Your Prompt Template for Accurate Agent Replies",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/refine-your-prompt-template-for-accurate-agent-replies"
   },
   {
     id: "pe15",
@@ -797,7 +851,8 @@ const QUESTIONS = [
       { text: "Nothing — all org data is available to any template", correct: false, why: "Incorrect. That would bypass the platform's entire security model." }
     ],
     explanation: "Secure data retrieval is a core Trust Layer feature: grounding always respects the running user's permissions, FLS, and sharing rules.",
-    source: "Salesforce: The Einstein Trust Layer (Secure Data Retrieval); exam objective on prompt template access controls"
+    source: "Salesforce: The Einstein Trust Layer (Secure Data Retrieval); exam objective on prompt template access controls",
+    sourceUrl: "https://www.salesforce.com/products/secure-ai/"
   },
   {
     id: "pe16",
@@ -811,7 +866,8 @@ const QUESTIONS = [
       { text: "Disable the Einstein Trust Layer", correct: false, why: "Incorrect. The Trust Layer provides protections — disabling it would weaken, not enforce, policy." }
     ],
     explanation: "Model access management is an exam objective: admins control which LLMs the org can use (including choosing Salesforce-hosted models inside the trust boundary vs external providers).",
-    source: "Exam guide: 'Explain how to manage and prevent specific models from being accessed'"
+    source: "Exam guide: 'Explain how to manage and prevent specific models from being accessed'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "pe17",
@@ -825,7 +881,8 @@ const QUESTIONS = [
       { text: "Block all chat input containing the word 'instructions'", correct: false, why: "Incorrect. Naive keyword blocking is ineffective and harms legitimate users." }
     ],
     explanation: "Well-Architected guidance: Trust Layer prompt defense is one layer; customers must separate instructions from data, validate boundaries, and treat external content as untrusted.",
-    source: "Salesforce Architects: Trust for the Agentic Enterprise; Salesforce Help: Agentforce Security"
+    source: "Salesforce Architects: Trust for the Agentic Enterprise; Salesforce Help: Agentforce Security",
+    sourceUrl: "https://architect.salesforce.com/docs/architect/well-architected/guide/agentic-enterprise-trust.html"
   },
   {
     id: "pe18",
@@ -839,7 +896,8 @@ const QUESTIONS = [
       { text: "Reduce the prompt's character limit", correct: false, why: "Incorrect. Output length controls don't affect what context is retrieved." }
     ],
     explanation: "RAG best practices: tune chunking/embeddings, and set a sufficient retrieval window — too few results means missing relevant documents.",
-    source: "Trailhead: Explore RAG Best Practices for Effective AI Solutions"
+    source: "Trailhead: Explore RAG Best Practices for Effective AI Solutions",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/discover-rag-best-practices"
   },
   {
     id: "pe19",
@@ -854,7 +912,8 @@ const QUESTIONS = [
       { text: "The LLM's training dataset description", correct: false, why: "Incorrect. Builders don't supply or need model training data details in templates." }
     ],
     explanation: "High-quality template ingredients: participants/relationships, goal/instructions, context/grounding, and constraints/guardrails/format.",
-    source: "Salesforce Prompt Builder whitepaper: 'Elements of a high-quality prompt template'"
+    source: "Salesforce Prompt Builder whitepaper: 'Elements of a high-quality prompt template'",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
   },
   {
     id: "pe20",
@@ -868,7 +927,8 @@ const QUESTIONS = [
       { text: "A merge field that pulls any field from any object", correct: false, why: "Incorrect. Merge fields pull record data; free-text inputs are a separate, non-record input type." }
     ],
     explanation: "Flex template inputs: record fields, related lists/flows, data models, AND free-text inputs — the combination that makes Flex suited to interactive chat scenarios.",
-    source: "Trailhead: Craft an Effective Prompt Template (Flex template capabilities)"
+    source: "Trailhead: Craft an Effective Prompt Template (Flex template capabilities)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
   },
   {
     id: "pe21",
@@ -882,7 +942,8 @@ const QUESTIONS = [
       { text: "Skip testing — prompt templates are deterministic", correct: false, why: "Incorrect. LLM output is probabilistic; testing is essential." }
     ],
     explanation: "Template lifecycle: create grounded prompts → test and iterate with real data and version control → activate → improve based on feedback.",
-    source: "Prompt Builder whitepaper: Lifecycle of a Prompt Template; Trailhead: Quick Start — Prompt Builder"
+    source: "Prompt Builder whitepaper: Lifecycle of a Prompt Template; Trailhead: Quick Start — Prompt Builder",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
   },
   {
     id: "pe22",
@@ -896,7 +957,8 @@ const QUESTIONS = [
       { text: "Paste all policies into the agent's instructions", correct: false, why: "Incorrect. Instructions aren't a data store, and oversized prose degrades behavior." }
     ],
     explanation: "Large unstructured corpora call for RAG: chunk, index, and retrieve relevant passages at runtime instead of stuffing everything into the prompt.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG"
+    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
 
   // ============ DATA 360 FUNDAMENTALS (additional) ============
@@ -912,7 +974,8 @@ const QUESTIONS = [
       { text: "A prompt template saved for reuse", correct: false, why: "Incorrect. Templates live in Prompt Builder; embeddings live in the search index pipeline." }
     ],
     explanation: "Pipeline: chunk content → create vector embeddings (numeric semantic representations) → store in search index → retrieve by similarity at runtime.",
-    source: "Trailhead: Master Search Index Configurations for Effective Data Management"
+    source: "Trailhead: Master Search Index Configurations for Effective Data Management",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/projects/unstructured-data-in-data-cloud/create-a-search-index-configuration"
   },
   {
     id: "d360h",
@@ -926,7 +989,8 @@ const QUESTIONS = [
       { text: "Random partitioning", correct: false, why: "Incorrect. Chunking is deliberately semantic — random splits would destroy context." }
     ],
     explanation: "Built-in strategies include semantic-based passage extraction (HTML/structure-aware) and window-based passage extraction (block elements/line breaks, sentence-level fallback).",
-    source: "Trailhead: Master Search Index Configurations (Understand How Chunking Works)"
+    source: "Trailhead: Master Search Index Configurations (Understand How Chunking Works)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/projects/unstructured-data-in-data-cloud/create-a-search-index-configuration"
   },
   {
     id: "d360i",
@@ -940,7 +1004,8 @@ const QUESTIONS = [
       { text: "It converts chunks back into full documents", correct: false, why: "Incorrect. Enrichment adds derived content; it doesn't undo chunking." }
     ],
     explanation: "Enriched indexes add three chunk types (original/plain, metadata, questions-answered) generated by an LLM to significantly boost retrieval accuracy for RAG.",
-    source: "Trailhead: Understanding Search Index Types in Data 360 (Enriched Search Index)"
+    source: "Trailhead: Understanding Search Index Types in Data 360 (Enriched Search Index)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
   },
   {
     id: "d360j",
@@ -954,7 +1019,8 @@ const QUESTIONS = [
       { text: "The source data is deleted after indexing", correct: false, why: "Incorrect. Indexing doesn't remove source records." }
     ],
     explanation: "Search index creation auto-provisions a default retriever. Custom retrievers in AI Models refine retrieval (filters, number of results, fields to return) for particular prompts/agents.",
-    source: "Salesforce: Agentforce and RAG Best Practices (Retrievers Act as a Bridge)"
+    source: "Salesforce: Agentforce and RAG Best Practices (Retrievers Act as a Bridge)",
+    sourceUrl: "https://www.salesforce.com/agentforce/agentforce-and-rag/"
   },
   {
     id: "d360k",
@@ -969,7 +1035,8 @@ const QUESTIONS = [
       { text: "The prompt template's activation status", correct: false, why: "Incorrect. Template activation is a Prompt Builder concern, unrelated to retriever configuration." }
     ],
     explanation: "Custom retrievers refine search: filters, result count, and fields to return — letting each prompt/agent get the most context-relevant information.",
-    source: "Trailhead: Advanced RAG with Data 360 and Agentforce (Build a Retriever)"
+    source: "Trailhead: Advanced RAG with Data 360 and Agentforce (Build a Retriever)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/create-a-search-index-retriever-and-prompt-template"
   },
   {
     id: "d360l",
@@ -983,7 +1050,8 @@ const QUESTIONS = [
       { text: "The fusion ranker's training data", correct: false, why: "Incorrect. The fusion ranker merges vector+keyword results; recency ranking is a separate index-creation feature." }
     ],
     explanation: "Hybrid search optimization: pre-filter fields for eligibility, ranking factors (recency/popularity) for ordering, ranking models for relevance parameters.",
-    source: "Trailhead: Optimize Hybrid Search for RAG Use Cases Effectively"
+    source: "Trailhead: Optimize Hybrid Search for RAG Use Cases Effectively",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/hybrid-search-for-rag-quick-look/optimize-hybrid-search-results-for-rag"
   },
   {
     id: "d360m",
@@ -997,7 +1065,8 @@ const QUESTIONS = [
       { text: "Keyword search fails without exact matches", correct: false, why: "Incorrect. That describes keyword search limitations, not the embedding-consistency requirement." }
     ],
     explanation: "Vector similarity only works when queries and indexed chunks share the same embedding space — the same embedding model processes both.",
-    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG (RAG detailed runtime flow, step 2)"
+    source: "Trailhead: Enhance Agents with Business Knowledge Using RAG (RAG detailed runtime flow, step 2)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/retrieval-augmented-generation-quick-look/augment-prompts-with-relevant-knowledge"
   },
   {
     id: "d360n",
@@ -1012,7 +1081,8 @@ const QUESTIONS = [
       { text: "Salesforce Setup audit logs", correct: false, why: "Incorrect. Not a Data Library source." }
     ],
     explanation: "Agentforce Data Libraries support unstructured sources only: Knowledge base, uploaded files, and web search. Structured data grounding goes through other mechanisms.",
-    source: "Trailhead: Enhance AI Performance with Real-World Data Insights; Data Cloud-Powered Agentforce"
+    source: "Trailhead: Enhance AI Performance with Real-World Data Insights; Data Cloud-Powered Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data"
   },
   {
     id: "d360o",
@@ -1026,7 +1096,8 @@ const QUESTIONS = [
       { text: "A diagram of the MCP server topology", correct: false, why: "Incorrect. Unrelated concept." }
     ],
     explanation: "Data graphs give RAG a flattened, relationship-aware JSON view of related records — retrievable quickly for prompt grounding.",
-    source: "Trailhead: Data Cloud-Powered Agentforce (RAG with Data Graphs)"
+    source: "Trailhead: Data Cloud-Powered Agentforce (RAG with Data Graphs)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
   },
   {
     id: "d360p",
@@ -1040,7 +1111,8 @@ const QUESTIONS = [
       { text: "Removal of the need for the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections apply regardless of Data 360 setup depth." }
     ],
     explanation: "Data 360 Enabled = Data Library RAG + Trust Layer basics. Data 360 Implemented adds unified/real-time/zero-copy data and advanced, customizable retrieval.",
-    source: "Trailhead: Data Cloud-Powered Agentforce (Data 360 Enabled vs Implemented)"
+    source: "Trailhead: Data Cloud-Powered Agentforce (Data 360 Enabled vs Implemented)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
   },
   {
     id: "d360q",
@@ -1054,7 +1126,8 @@ const QUESTIONS = [
       { text: "Recycle Bin", correct: false, why: "Incorrect. Unrelated." }
     ],
     explanation: "Chunk inspection in Data Explorer is the recommended way to debug retrieval/chunking issues affecting LLM responses.",
-    source: "Trailhead: Advanced RAG with Data 360 and Agentforce (Create a Search Index)"
+    source: "Trailhead: Advanced RAG with Data 360 and Agentforce (Create a Search Index)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/advanced-rag-with-data-360-and-agentforce/create-a-search-index-retriever-and-prompt-template"
   },
   {
     id: "d360r",
@@ -1068,7 +1141,8 @@ const QUESTIONS = [
       { text: "Static resources", correct: false, why: "Incorrect. Static resources are small text/code assets — not a chunk store." }
     ],
     explanation: "Data 360 objects: UDMOs (unstructured sources) → CDMOs (chunks) → IDMOs (vector index references).",
-    source: "Trailhead: Master Search Index Configurations for Effective Data Management"
+    source: "Trailhead: Master Search Index Configurations for Effective Data Management",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/projects/unstructured-data-in-data-cloud/create-a-search-index-configuration"
   },
   {
     id: "d360s",
@@ -1082,7 +1156,8 @@ const QUESTIONS = [
       { text: "Manually edit each chunk in Setup", correct: false, why: "Incorrect. Chunking is pipeline-driven; there's no manual chunk editor as the fix." }
     ],
     explanation: "Custom chunking functions (code extension) tailor chunk boundaries to your content when built-in strategies don't fit — processed per request during search index runs.",
-    source: "Salesforce Developers: Use Custom Functions in Data 360 (Code Extension)"
+    source: "Salesforce Developers: Use Custom Functions in Data 360 (Code Extension)",
+    sourceUrl: "https://developer.salesforce.com/docs/data/data-cloud-code-ext/guide/use-custom-function.html"
   },
   {
     id: "d360t",
@@ -1096,7 +1171,8 @@ const QUESTIONS = [
       { text: "When you want to skip chunking entirely", correct: false, why: "Incorrect. Chunking is required in both approaches for unstructured content." }
     ],
     explanation: "Trade-off: Data Library = automatic, default RAG in minutes. Data 360 setup = more effort, more control (ingestion, hybrid search, any ingested data).",
-    source: "Trailhead: Data Cloud-Powered Agentforce (Data 360 Enabled vs Implemented)"
+    source: "Trailhead: Data Cloud-Powered Agentforce (Data 360 Enabled vs Implemented)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
   },
   {
     id: "d360u",
@@ -1110,7 +1186,8 @@ const QUESTIONS = [
       { text: "Chunking → data stream → retriever → index", correct: false, why: "Incorrect. Ingestion (data stream) precedes chunking, and the index precedes the retriever." }
     ],
     explanation: "Setup order: connect/ingest → build lake/DMO structures → map → chunk (time varies with volume/complexity) → index ready → retriever auto-created.",
-    source: "Trailhead: Enhance AI Performance with Real-World Data Insights (What Happens at Setup?)"
+    source: "Trailhead: Enhance AI Performance with Real-World Data Insights (What Happens at Setup?)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-data-library-basics/upgrade-ai-with-real-world-data"
   },
   {
     id: "d360v",
@@ -1124,7 +1201,8 @@ const QUESTIONS = [
       { text: "Vector results are discarded for exact matches", correct: false, why: "Incorrect. Both contribute; ranking decides order." }
     ],
     explanation: "Hybrid = semantic (vector) + keyword retrieval, merged and ordered by a fusion ranker — the reason it handles domain vocabulary better than vector-only search.",
-    source: "Trailhead: Understanding Search Index Types in Data 360 (Hybrid Search Index)"
+    source: "Trailhead: Understanding Search Index Types in Data 360 (Hybrid Search Index)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/search-index-types-data-cloud-quick-look/get-to-know-search-index-types-in-data-cloud"
   },
 
   // ============ TESTING, DEPLOYMENT & MAINTENANCE (additional) ============
@@ -1140,7 +1218,8 @@ const QUESTIONS = [
       { text: "Tests consume production API calls only when run in production", correct: false, why: "Incorrect. Testing is a sandbox activity; the credit rules above apply regardless." }
     ],
     explanation: "Testing considerations: no Einstein Request/Flex Credit consumption for tests, but Data 360 queries during tests use Data 360 credits, and tests can modify records — another reason to test in sandboxes.",
-    source: "Salesforce Developers: Considerations for the Testing API; Trailhead: Set Up Testing Criteria"
+    source: "Salesforce Developers: Considerations for the Testing API; Trailhead: Set Up Testing Criteria",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/testing-api-get-started.html"
   },
   {
     id: "tdm7",
@@ -1154,7 +1233,8 @@ const QUESTIONS = [
       { text: "100 cases per test, 50 jobs per hour", correct: false, why: "Incorrect. Not the documented figures." }
     ],
     explanation: "Testing Center scales: batch tests via CSV templates, up to 1,000 cases per test, up to 10 test jobs in a 10-hour window — enabling faster development cycles.",
-    source: "Trailhead: Update Agentforce Concepts for Certification Success (Summer '25 maintenance)"
+    source: "Trailhead: Update Agentforce Concepts for Certification Success (Summer '25 maintenance)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
   },
   {
     id: "tdm8",
@@ -1168,7 +1248,8 @@ const QUESTIONS = [
       { text: "Session tracing in production", correct: false, why: "Incorrect. Tracing observes real sessions; it doesn't simulate persona-driven test conversations." }
     ],
     explanation: "Conversation-level testing moves beyond turn-by-turn evaluation: personas drive multi-turn simulated conversations, scored on outcomes like task resolution (voice agents supported too).",
-    source: "Salesforce Blog: AI Agents Are Advancing Rapidly — Is Your Testing Strategy Keeping Up? (2026)"
+    source: "Salesforce Blog: AI Agents Are Advancing Rapidly — Is Your Testing Strategy Keeping Up? (2026)",
+    sourceUrl: "https://www.salesforce.com/blog/agentforce-testing-center/"
   },
   {
     id: "tdm9",
@@ -1182,7 +1263,8 @@ const QUESTIONS = [
       { text: "Request a new built-in metric from Salesforce Support", correct: false, why: "Incorrect. Custom scorers exist precisely for org-specific criteria." }
     ],
     explanation: "Custom evaluations: natural-language criteria, score-level descriptions, example responses, and pass/fail thresholds — surfaced alongside built-in metrics in the testing grid.",
-    source: "Salesforce Blog: Testing Strategy 2026 (Custom evaluations); Agentforce Testing API (custom evaluations support)"
+    source: "Salesforce Blog: Testing Strategy 2026 (Custom evaluations); Agentforce Testing API (custom evaluations support)",
+    sourceUrl: "https://www.salesforce.com/blog/agentforce-testing-center/"
   },
   {
     id: "tdm10",
@@ -1197,7 +1279,8 @@ const QUESTIONS = [
       { text: "Workbench SOQL console", correct: false, why: "Incorrect. A query tool, not a testing surface." }
     ],
     explanation: "Three testing surfaces: Testing Center (UI, CSV), Agentforce DX (CLI, YAML), Testing API (code, XML/metadata) — the latter two support custom evaluations.",
-    source: "Salesforce Developers: Get Started with Testing Agents"
+    source: "Salesforce Developers: Get Started with Testing Agents",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/testing-api-get-started.html"
   },
   {
     id: "tdm11",
@@ -1211,7 +1294,8 @@ const QUESTIONS = [
       { text: "A/B testing two LLM providers in production simultaneously", correct: false, why: "Incorrect. Not a recommended deployment practice." }
     ],
     explanation: "Release path: sandbox testing (Testing Center) → UAT with initial users → production migration via standard deployment tools.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (UAT guidance)"
+    source: "Salesforce Press Release: Agentforce Testing Center Announcement (UAT guidance)",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
   {
     id: "tdm12",
@@ -1225,7 +1309,8 @@ const QUESTIONS = [
       { text: "Sandbox to any other sandbox, regardless of origin", correct: false, why: "Incorrect. Both sandboxes must originate from the same production org." }
     ],
     explanation: "Change sets require a deployment connection between orgs affiliated with the same production org — a common exam detail.",
-    source: "Trailhead: Update Agentforce Concepts (Deploy Agents with Change Sets)"
+    source: "Trailhead: Update Agentforce Concepts (Deploy Agents with Change Sets)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
   },
   {
     id: "tdm13",
@@ -1240,7 +1325,8 @@ const QUESTIONS = [
       { text: "No special permissions — any admin has them implicitly", correct: false, why: "Incorrect. These specific system permissions must be granted." }
     ],
     explanation: "Change set permissions: Create and Upload Change Sets (outbound); Deploy Change Sets + Modify Metadata Through Metadata API Functions (inbound deployment and connection editing).",
-    source: "Trailhead: Update Agentforce Concepts (change set permission requirements)"
+    source: "Trailhead: Update Agentforce Concepts (change set permission requirements)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
   },
   {
     id: "tdm14",
@@ -1254,7 +1340,8 @@ const QUESTIONS = [
       { text: "No coverage requirement exists", correct: false, why: "Incorrect. Coverage is enforced on deployments containing Apex." }
     ],
     explanation: "Standard Salesforce deployment rule applies to Agentforce packages containing Apex: validate the change set and confirm the 75% minimum code coverage.",
-    source: "Trailhead: Update Agentforce Concepts (Validate the Change Set)"
+    source: "Trailhead: Update Agentforce Concepts (Validate the Change Set)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-25/get-up-to-date-on-agentforce-concepts"
   },
   {
     id: "tdm15",
@@ -1268,7 +1355,8 @@ const QUESTIONS = [
       { text: "It reduces Flex Credit consumption", correct: false, why: "Incorrect. Deployment packaging has no runtime cost effect." }
     ],
     explanation: "A complete package carries the agent bundle plus every dependency (record types, fields, metadata). Verify dependencies exist in the target org BEFORE deploying to prevent runtime errors.",
-    source: "AI-201 deployment guidance (aiexamcenter overview); Trailhead: Deploy an AI Agent with Agentforce"
+    source: "AI-201 deployment guidance (aiexamcenter overview); Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
   {
     id: "tdm16",
@@ -1282,7 +1370,8 @@ const QUESTIONS = [
       { text: "Redeploy the agent a second time", correct: false, why: "Incorrect. Redeployment isn't the verification step." }
     ],
     explanation: "Deploy → activate → verify in Builder → then expose. Sandbox-tested configuration can still behave differently in production (model config, permissions, flow versions).",
-    source: "AI-201 deployment guidance; Trailhead: Deploy an AI Agent with Agentforce"
+    source: "AI-201 deployment guidance; Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
   {
     id: "tdm17",
@@ -1297,7 +1386,8 @@ const QUESTIONS = [
       { text: "The production LLM pre-trained on the agent's topics", correct: false, why: "Incorrect. No model training is part of deployment." }
     ],
     explanation: "Checklist: built/tested agent, agent user with permissions, channel readiness, licenses/features enabled, metadata deployed, flows activated, permission sets assigned, web deployments published, agent active.",
-    source: "Trailhead: Deploy an AI Agent with Agentforce (Before You Deploy / basic steps)"
+    source: "Trailhead: Deploy an AI Agent with Agentforce (Before You Deploy / basic steps)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
   {
     id: "tdm18",
@@ -1311,7 +1401,8 @@ const QUESTIONS = [
       { text: "In the Trailhead playground only", correct: false, why: "Incorrect. Playgrounds are for learning, not enterprise agent lifecycles." }
     ],
     explanation: "Sandbox support for Agentforce and Data 360 is generally available, enabling secure pre-production testing of the full AI and data lifecycle.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement; Trailhead: Understanding Trust in Agentforce Testing Methods"
+    source: "Salesforce Press Release: Agentforce Testing Center Announcement; Trailhead: Understanding Trust in Agentforce Testing Methods",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
   {
     id: "tdm19",
@@ -1325,7 +1416,8 @@ const QUESTIONS = [
       { text: "Skip testing — the LLM handles new actions automatically", correct: false, why: "Incorrect. New actions introduce new routing/execution risks that require testing." }
     ],
     explanation: "Testing is continuous: expand test suites as the agent grows so business changes remain covered before each release.",
-    source: "Trailhead: Understanding Trust in Agentforce Testing Methods"
+    source: "Trailhead: Understanding Trust in Agentforce Testing Methods",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
   },
   {
     id: "tdm20",
@@ -1339,7 +1431,8 @@ const QUESTIONS = [
       { text: "Flex Credit consumption per test", correct: false, why: "Incorrect. Cost tracking is the Digital Wallet's role." }
     ],
     explanation: "Test results surface pass/fail per case plus which subagents/actions were chosen — feeding directly into instruction, scope, and guardrail adjustments in Builder.",
-    source: "Trailhead: Understanding Trust in Agentforce Testing Methods; Set Up Testing Criteria"
+    source: "Trailhead: Understanding Trust in Agentforce Testing Methods; Set Up Testing Criteria",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
   },
   {
     id: "tdm21",
@@ -1353,7 +1446,8 @@ const QUESTIONS = [
       { text: "The agent must be deactivated first", correct: false, why: "Incorrect. Deactivation isn't the fix for a missing, undeployed component." }
     ],
     explanation: "Dependency check: referenced prompt templates (and flows) must be deployed to the target org and activated there before the agent action can reference them.",
-    source: "Trailhead: Agent Actions — Enhance Your Prompt Skills Today (template activation note); deployment dependency guidance"
+    source: "Trailhead: Agent Actions — Enhance Your Prompt Skills Today (template activation note); deployment dependency guidance",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/bring-your-prompt-to-life-with-agent-actions"
   },
   {
     id: "tdm22",
@@ -1367,7 +1461,8 @@ const QUESTIONS = [
       { text: "The LLM provider is unreachable", correct: false, why: "Incorrect. A provider issue wouldn't prevent the widget from rendering." }
     ],
     explanation: "Channel readiness is part of deployment: embed/publish the web deployment (or configure the channel) in the target org, then verify the agent responds there.",
-    source: "Trailhead: Deploy an AI Agent with Agentforce (checklist steps 5, 10)"
+    source: "Trailhead: Deploy an AI Agent with Agentforce (checklist steps 5, 10)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
   },
 
   // ============ GOVERNANCE & OBSERVABILITY (additional) ============
@@ -1384,7 +1479,8 @@ const QUESTIONS = [
       { text: "The LLM provider's internal model weights", correct: false, why: "Incorrect. Audit trails capture interaction data, never provider internals." }
     ],
     explanation: "Audit and feedback data: prompt IDs, user data, prompt text (masked where applicable), safety/toxicity scores, and user feedback reactions/actions — stored and analyzed in Data 360.",
-    source: "Trailhead: Data Cloud-Powered Agentforce (Generative AI Audit and Feedback Trail)"
+    source: "Trailhead: Data Cloud-Powered Agentforce (Generative AI Audit and Feedback Trail)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/data-cloud-powered-agentforce/enable-trusted-agents-with-data-cloud"
   },
   {
     id: "gov6",
@@ -1398,7 +1494,8 @@ const QUESTIONS = [
       { text: "The Digital Wallet", correct: false, why: "Incorrect. Cost tracking, not compliance." }
     ],
     explanation: "The generative AI audit trail exists specifically for compliance: tracking AI agent actions and outputs to demonstrate policy adherence.",
-    source: "Salesforce: How Does Agentforce Work (Data Protection); Trailhead: Meet the Einstein Trust Layer"
+    source: "Salesforce: How Does Agentforce Work (Data Protection); Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://www.salesforce.com/agentforce/how-it-works/"
   },
   {
     id: "gov7",
@@ -1412,7 +1509,8 @@ const QUESTIONS = [
       { text: "Audit trails only work for prompt templates, not agents", correct: false, why: "Incorrect. Agent interactions are audited too, once collection is on." }
     ],
     explanation: "Common gotcha: the Generative AI Audit and Feedback Trail requires enabling data collection — it doesn't populate automatically.",
-    source: "Salesforce Help / CloudCompliance overview: audit trail 'Off until you turn on collection'"
+    source: "Salesforce Help / CloudCompliance overview: audit trail 'Off until you turn on collection'",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=ai.generative_ai_feedback_data_model.htm&language=en_US&type=5"
   },
   {
     id: "gov8",
@@ -1426,7 +1524,8 @@ const QUESTIONS = [
       { text: "On the LLM provider's console", correct: false, why: "Incorrect. Providers retain nothing — all analytics are Salesforce-side." }
     ],
     explanation: "Agentforce Analytics: data collected per turn/event, aggregated in a unified Data 360 data model, visualized with pre-built insight dashboards and custom ones.",
-    source: "Trailhead: Get Started with Agent Monitoring; Data Cloud-Powered Agentforce (Agentforce Analytics)"
+    source: "Trailhead: Get Started with Agent Monitoring; Data Cloud-Powered Agentforce (Agentforce Analytics)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov9",
@@ -1440,7 +1539,8 @@ const QUESTIONS = [
       { text: "Monitoring only measures cost", correct: false, why: "Incorrect. Cost is the Digital Wallet's focus; monitoring covers effectiveness, quality, health, trust, and more." }
     ],
     explanation: "Lifecycle: build → test (lab, designed cases, fix before release) → deploy → monitor (field conditions, trends, continuous improvement loop).",
-    source: "Trailhead: Get Started with Agent Monitoring"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov10",
@@ -1454,7 +1554,8 @@ const QUESTIONS = [
       { text: "Trust", correct: false, why: "Incorrect. Trust covers instruction adherence and safety scores." }
     ],
     explanation: "Metric categories: effectiveness (deflection %), usage (sessions), quality (retrieval scores), health (errors), trust (adherence), satisfaction, voice.",
-    source: "Trailhead: Get Started with Agent Monitoring (Measurement Categories)"
+    source: "Trailhead: Get Started with Agent Monitoring (Measurement Categories)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov11",
@@ -1468,7 +1569,8 @@ const QUESTIONS = [
       { text: "Error rate", correct: false, why: "Incorrect. That measures technical health, not adherence." }
     ],
     explanation: "Trust metrics (instruction adherence, toxicity scores) come from Trust Layer scoring and answer 'is the agent behaving as configured?'",
-    source: "Trailhead: Get Started with Agent Monitoring (Trust category; Trust Layer scores data source)"
+    source: "Trailhead: Get Started with Agent Monitoring (Trust category; Trust Layer scores data source)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov12",
@@ -1482,7 +1584,8 @@ const QUESTIONS = [
       { text: "Testing Center run history", correct: false, why: "Incorrect. Test runs don't consume Flex Credits and aren't the cost report." }
     ],
     explanation: "Quality vs cost: Utterance Analysis = 'are we handling what users ask'; Digital Wallet = 'what is agent usage costing (Flex Credits)'.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (Digital Wallet); AI-201 observability guidance"
+    source: "Salesforce Press Release: Agentforce Testing Center Announcement (Digital Wallet); AI-201 observability guidance",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
   {
     id: "gov13",
@@ -1496,7 +1599,8 @@ const QUESTIONS = [
       { text: "Feedback deletes low-scoring conversations", correct: false, why: "Incorrect. Feedback is recorded for analysis, not deletion." }
     ],
     explanation: "Closed loop: sandbox audit/feedback data enables testing-observing-improving iterations — the same data sources power both Testing Center evaluation and production monitoring.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (monitoring and observability)"
+    source: "Salesforce Press Release: Agentforce Testing Center Announcement (monitoring and observability)",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
   {
     id: "gov14",
@@ -1510,7 +1614,8 @@ const QUESTIONS = [
       { text: "Deployment automation for sandboxes", correct: false, why: "Incorrect. Deployment uses change sets/DevOps Center/CLI." }
     ],
     explanation: "Summer '26 focus: Agent Script (reliability), Agentforce Grid (design/test/manage AI workflows), and Agentforce Observability (metrics, troubleshooting, custom scorers) for post-deployment improvement.",
-    source: "Trailhead: Maintain Your Agentforce Specialist Certification for Summer '26"
+    source: "Trailhead: Maintain Your Agentforce Specialist Certification for Summer '26",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-specialist-certification-maintenance-summer-26/maintain-your-agentforce-specialist-certification-for-summer-26"
   },
   {
     id: "gov15",
@@ -1524,7 +1629,8 @@ const QUESTIONS = [
       { text: "In the agent's metadata records", correct: false, why: "Incorrect. Metadata defines the agent; activity data lives in Data 360." }
     ],
     explanation: "Data collection: session tracing + audit/feedback + Trust Layer scores → unified Data 360 data model → analytics dashboards.",
-    source: "Trailhead: Get Started with Agent Monitoring (How Agent Data Is Collected and Stored)"
+    source: "Trailhead: Get Started with Agent Monitoring (How Agent Data Is Collected and Stored)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov16",
@@ -1538,7 +1644,8 @@ const QUESTIONS = [
       { text: "Voice agents only", correct: false, why: "Incorrect. Voice metrics (interruption rates) are a separate category." }
     ],
     explanation: "Exam-detail question: satisfaction metrics are tied to Employee Agents; voice agents have their own metrics (e.g., interruption rates).",
-    source: "Trailhead: Get Started with Agent Monitoring (Measurement Categories)"
+    source: "Trailhead: Get Started with Agent Monitoring (Measurement Categories)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov17",
@@ -1552,7 +1659,8 @@ const QUESTIONS = [
       { text: "Knowledge retrieval score", correct: false, why: "Incorrect. A quality metric for RAG-grounded agents generally." }
     ],
     explanation: "Voice measurement category: interruption rates and similar interaction metrics for voice-channel agents.",
-    source: "Trailhead: Get Started with Agent Monitoring (Voice category)"
+    source: "Trailhead: Get Started with Agent Monitoring (Voice category)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov18",
@@ -1567,7 +1675,8 @@ const QUESTIONS = [
       { text: "Guaranteeing the agent never fails in production", correct: false, why: "Incorrect. Monitoring reduces risk; it can't guarantee failure-free operation." }
     ],
     explanation: "Monitoring's value: real-world trend detection, improvement identification, and continuous lifecycle iteration — alongside (not instead of) testing.",
-    source: "Trailhead: Get Started with Agent Monitoring; Salesforce Press Release (continuous iteration)"
+    source: "Trailhead: Get Started with Agent Monitoring; Salesforce Press Release (continuous iteration)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov19",
@@ -1581,7 +1690,8 @@ const QUESTIONS = [
       { text: "Debug logs", correct: false, why: "Incorrect. Transaction-level troubleshooting, not adoption reporting." }
     ],
     explanation: "Adoption/usage dashboards answer 'who and how often'; Utterance Analysis answers 'what and did we handle it'; Digital Wallet answers 'what does it cost'.",
-    source: "AI-201 observability guidance; Trailhead: Get Started with Agent Monitoring (Usage category)"
+    source: "AI-201 observability guidance; Trailhead: Get Started with Agent Monitoring (Usage category)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov20",
@@ -1595,7 +1705,8 @@ const QUESTIONS = [
       { text: "Marketing Cloud", correct: false, why: "Incorrect. Unrelated product." }
     ],
     explanation: "Agentforce Analytics and Utterance Analysis are natively built on Data 360 — consistent with audit trails, feedback, and monitoring all flowing into Data 360.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (observability built natively on Data Cloud/Data 360)"
+    source: "Salesforce Press Release: Agentforce Testing Center Announcement (observability built natively on Data Cloud/Data 360)",
+    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
   },
 
   // ============ MULTI-AGENT ORCHESTRATION (additional) ============
@@ -1611,7 +1722,8 @@ const QUESTIONS = [
       { text: "A replacement for the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections still apply; MCP adds connectivity, not security layers." }
     ],
     explanation: "MCP = open standard connecting agents to external tools/data via host, client, and server components — with governance over which servers/tools are allowed.",
-    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation"
+    source: "Exam guide: Multi-Agent Orchestration; Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
     id: "ma5",
@@ -1625,7 +1737,8 @@ const QUESTIONS = [
       { text: "Nobody — all MCP tools are available to every agent", correct: false, why: "Incorrect. Allowlisting/governance is explicit." }
     ],
     explanation: "MCP governance: admins register servers and control which tools are exposed as agent actions — least privilege applies to external tools too.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration"
+    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
     id: "ma6",
@@ -1640,7 +1753,8 @@ const QUESTIONS = [
       { text: "Replacement of the Einstein Trust Layer", correct: false, why: "Incorrect. Trust protections operate independently of interoperability protocols." }
     ],
     explanation: "Open protocols deliver interoperability and ecosystem benefits — while security governance and the Trust Layer remain the customer's and Salesforce's respective responsibilities.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration"
+    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma7",
@@ -1654,7 +1768,8 @@ const QUESTIONS = [
       { text: "Neither — verification can't be modeled", correct: false, why: "Incorrect. Verification flows/subagents are a core Agentforce pattern." }
     ],
     explanation: "Scope rule: subagents decompose work inside one agent; A2A delegates to separate reasoning agents across orgs/vendors. Match the mechanism to the boundary.",
-    source: "Agentforce interoperability guidance; Trailhead: Diagnose and Fix Agent Routing (subagent design)"
+    source: "Agentforce interoperability guidance; Trailhead: Diagnose and Fix Agent Routing (subagent design)",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-behavior-troubleshooting-in-agentforce/resolve-routing-action-and-prompting-issues"
   },
   {
     id: "ma8",
@@ -1668,7 +1783,8 @@ const QUESTIONS = [
       { text: "Change sets", correct: false, why: "Incorrect. A deployment tool, unrelated to runtime interop." }
     ],
     explanation: "Cross-org agent collaboration is A2A's signature use case: delegate to another reasoning agent that performs its own reasoning.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration"
+    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma9",
@@ -1683,7 +1799,8 @@ const QUESTIONS = [
       { text: "Calling a fixed REST endpoint with known parameters", correct: false, why: "Incorrect. Fixed-function calls are tools, not agent reasoning delegation." }
     ],
     explanation: "Tool-vs-agent rule: deterministic operations (lookups, fixed API calls) → MCP tools; tasks needing another agent's reasoning/handoff → A2A.",
-    source: "Agentforce interoperability guidance; Salesforce Developers: Agentforce Testing API (multi-agent handoff scenarios)"
+    source: "Agentforce interoperability guidance; Salesforce Developers: Agentforce Testing API (multi-agent handoff scenarios)",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/testing-api-agentforce-get-started.html"
   },
   {
     id: "ma10",
@@ -1697,7 +1814,8 @@ const QUESTIONS = [
       { text: "Manual email between the two agent admins", correct: false, why: "Incorrect. Not a testing capability." }
     ],
     explanation: "Multi-agent handoff testing is a documented Testing API capability — validating orchestration behavior before production.",
-    source: "Salesforce Developers: Get Started with Agentforce Testing API"
+    source: "Salesforce Developers: Get Started with Agentforce Testing API",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/testing-api-agentforce-get-started.html"
   },
   {
     id: "ma11",
@@ -1712,7 +1830,8 @@ const QUESTIONS = [
       { text: "It stores customer data inside the LLM", correct: false, why: "Incorrect. Zero data retention and Trust Layer protections apply." }
     ],
     explanation: "MCP summary: open standard, host/client/server, allowlisted server tools become actions, admin-governed — and distinct from A2A's reasoning delegation.",
-    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration"
+    source: "Agentforce MCP documentation; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
     id: "ma12",
@@ -1726,7 +1845,8 @@ const QUESTIONS = [
       { text: "To reduce Data 360 storage", correct: false, why: "Incorrect. Unrelated to storage." }
     ],
     explanation: "Least privilege applies to external tools: registration + allowlisting keeps unvetted servers/tools away from agents.",
-    source: "Agentforce MCP governance documentation; shared responsibility model"
+    source: "Agentforce MCP governance documentation; shared responsibility model",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
     id: "ma13",
@@ -1740,7 +1860,8 @@ const QUESTIONS = [
       { text: "A2A doesn't use networks", correct: false, why: "Incorrect. Both are network protocols." }
     ],
     explanation: "The tool-vs-agent distinction: fixed function execution (API/MCP tool) vs delegating to an agent that reasons about HOW to accomplish the goal (A2A).",
-    source: "Agentforce interoperability guidance"
+    source: "Agentforce interoperability guidance",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma14",
@@ -1754,7 +1875,8 @@ const QUESTIONS = [
       { text: "Never — all multi-agent work must use subagents", correct: false, why: "Incorrect. A2A exists precisely for cross-agent delegation." }
     ],
     explanation: "Design boundary: same agent/job → subagents; different org/vendor/owner with independent reasoning → separate agents via A2A.",
-    source: "Agentforce interoperability guidance; exam guide Multi-Agent Orchestration"
+    source: "Agentforce interoperability guidance; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma15",
@@ -1768,7 +1890,8 @@ const QUESTIONS = [
       { text: "Clients are optional and servers connect directly to users", correct: false, why: "Incorrect. Clients are the connection mechanism in the model." }
     ],
     explanation: "MCP model recap: host (AI app) → client (connection) → server (tools/data), with one host able to use multiple servers.",
-    source: "Agentforce MCP documentation"
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
     id: "ma16",
@@ -1782,7 +1905,8 @@ const QUESTIONS = [
       { text: "Approving every individual tool call in real time", correct: false, why: "Incorrect. Human-in-the-loop is a design choice for high-impact actions, not an MCP requirement." }
     ],
     explanation: "Shared responsibility continues with MCP: admins allowlist tools, but customers enforce least privilege and monitor agent activity.",
-    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model"
+    source: "Salesforce Help: Agentforce Security and the Shared Responsibility Model",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005315874&language=en_US&type=1"
   },
   {
     id: "ma17",
@@ -1796,7 +1920,8 @@ const QUESTIONS = [
       { text: "Ask the user to call the pricing agent separately", correct: false, why: "Incorrect. That defeats agent orchestration." }
     ],
     explanation: "Decision: needs another agent's reasoning across a boundary → A2A; deterministic external operation → MCP tool or custom action.",
-    source: "Agentforce interoperability guidance"
+    source: "Agentforce interoperability guidance",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma18",
@@ -1811,7 +1936,8 @@ const QUESTIONS = [
       { text: "A2A exposes database tables as tools", correct: false, why: "Incorrect. Tool/data exposure is MCP's domain." }
     ],
     explanation: "One-line summary: MCP = tools & data connectivity; A2A = reasoning delegation between agents; both open standards.",
-    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration"
+    source: "Agentforce interoperability documentation; exam guide Multi-Agent Orchestration",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma19",
@@ -1825,7 +1951,8 @@ const QUESTIONS = [
       { text: "Create a public Experience Cloud site for the HR system", correct: false, why: "Incorrect. Unrelated to tool integration." }
     ],
     explanation: "Pattern: MCP server for the external system + allowlisted tools = governed, open-standard capability exposure as agent actions.",
-    source: "Agentforce MCP documentation"
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   },
   {
     id: "ma20",
@@ -1839,7 +1966,8 @@ const QUESTIONS = [
       { text: "It is only usable by Salesforce employees", correct: false, why: "Incorrect. It's a customer/developer-facing API." }
     ],
     explanation: "Integration toolbox: Agent API = programmatic agent invocation from external apps; MCP = tools/data; A2A = agent-to-agent delegation.",
-    source: "Exam guide: 'identify when it's appropriate to use Agent API'; Agentforce interoperability documentation"
+    source: "Exam guide: 'identify when it's appropriate to use Agent API'; Agentforce interoperability documentation",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1"
   },
   {
     id: "ma21",
@@ -1853,6 +1981,7 @@ const QUESTIONS = [
       { text: "Nothing — tools appear automatically", correct: false, why: "Incorrect. That would bypass all governance." }
     ],
     explanation: "Governance flow: register MCP server → allowlist specific tools → tools surface as agent actions within governed scope.",
-    source: "Agentforce MCP documentation"
+    source: "Agentforce MCP documentation",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/mcp.html"
   }
 ];

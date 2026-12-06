@@ -35,7 +35,7 @@ These are **original practice questions**, not actual exam content (which is pro
 - **Per-question checking** — select an answer and hit "Check answer" to see:
   - why each option is correct or incorrect
   - an explanation of the underlying concept
-  - a source reference to the Salesforce/Trailhead material
+  - a source reference with a clickable **View source** link to the actual Salesforce/Trailhead documentation
 - **Randomized option order** — answer positions are shuffled so the correct answer isn't always in the same spot.
 - **Live progress bar and score**, with a final summary compared against the real exam's 72% passing mark.
 - Dark theme.
@@ -65,7 +65,8 @@ Questions live in `questions.js` as a plain array. Each entry looks like:
     { text: "Option text", correct: false, why: "Incorrect. <explanation>" }
   ],
   explanation: "Overall concept explanation shown after checking.",
-  source: "Where this concept is documented (Trailhead, Salesforce Help, exam guide)"
+  source: "Where this concept is documented (Trailhead, Salesforce Help, exam guide)",
+  sourceUrl: "https://... actual documentation URL opened by the View source link"
 }
 ```
 
