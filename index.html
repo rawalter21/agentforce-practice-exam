@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentforce Practice Exams — AI Agents &amp; Prompt Engineering</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1>Agentforce Practice Exams</h1>
+      <p class="subtitle">All exam domains — aligned to the Salesforce Certified Agentforce Specialist exam guide</p>
+    </div>
+    <div class="controls">
+      <select id="modeSelect" aria-label="Exam mode">
+        <option value="exam">Mock exam (60Q random mix)</option>
+        <option value="all">Study mode (all questions)</option>
+      </select>
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="ai-agents">AI Agents</option>
+        <option value="prompt-engineering">Prompt Engineering</option>
+        <option value="data-360">Data 360 Fundamentals</option>
+        <option value="testing-deployment">Testing, Deployment &amp; Maintenance</option>
+        <option value="governance-observability">Governance &amp; Observability</option>
+        <option value="multi-agent">Multi-Agent Orchestration</option>
+      </select>
+      <label class="toggle">
+        <input type="checkbox" id="shuffleToggle" />
+        Shuffle
+      </label>
+      <button id="resetBtn" class="btn ghost">Reset</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="scorebar" id="scorebar">
+    <div class="score-meta">
+      <span id="progressText">0 of 0 answered</span>
+      <span id="scoreText">—</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="summaryBanner" class="summary hidden"></div>
+  </section>
+
+  <div id="questionList"></div>
+
+  <footer class="footer">
+    <p>Free practice questions written from public Salesforce materials (Exam Guide, Trailhead, Salesforce Help). Not affiliated with Salesforce. Actual exam content is covered under the Salesforce Certification Program Agreement.</p>
+  </footer>
+</main>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
