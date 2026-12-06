@@ -32,6 +32,7 @@
         Shuffle
       </label>
       <button id="resetBtn" class="btn ghost">Reset</button>
+      <button id="clearFocusBtn" class="btn ghost" title="Clear the focus list of missed questions">Clear focus</button>
     </div>
   </div>
 </header>
@@ -40,6 +41,7 @@
   <section class="scorebar" id="scorebar">
     <div class="score-meta">
       <span id="progressText">0 of 0 answered</span>
+      <span id="focusText" class="focus-text hidden"></span>
       <span id="scoreText">—</span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>

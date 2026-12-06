@@ -148,6 +148,9 @@ body {
 .badge.ma { background: #2e1a2e; color: #e586d0; }
 .badge.multi { background: var(--amber-soft); color: var(--amber); }
 .badge.qnum { background: #1f2633; color: var(--muted); }
+.badge.focus { background: var(--red-soft); color: #ff9aa2; }
+
+.focus-text { color: #ff9aa2; }
 
 .qtext { font-size: 1.05rem; font-weight: 600; margin: 0 0 14px; }
 

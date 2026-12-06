@@ -24,6 +24,42 @@ const CATEGORY_META = {
   const modeSelect = document.getElementById("modeSelect");
   const shuffleToggle = document.getElementById("shuffleToggle");
   const resetBtn = document.getElementById("resetBtn");
+  const focusText = document.getElementById("focusText");
+  const clearFocusBtn = document.getElementById("clearFocusBtn");
+
+  const FOCUS_KEY = "agentforce_focus_v1";
+  const FOCUS_REMOVE_AFTER = 2;
+
+  function loadFocus() {
+    try {
+      return JSON.parse(localStorage.getItem(FOCUS_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveFocus(focus) {
+    localStorage.setItem(FOCUS_KEY, JSON.stringify(focus));
+  }
+
+  function recordOutcome(id, pass) {
+    const focus = loadFocus();
+    if (!pass) {
+      focus[id] = { correct: 0 };
+    } else if (focus[id] && modeSelect.value === "exam") {
+      focus[id].correct = (focus[id].correct || 0) + 1;
+      if (focus[id].correct >= FOCUS_REMOVE_AFTER) delete focus[id];
+    }
+    saveFocus(focus);
+    updateFocusUI();
+  }
+
+  function updateFocusUI() {
+    const n = Object.keys(loadFocus()).length;
+    focusText.textContent = n ? `Focus list: ${n}` : "";
+    focusText.classList.toggle("hidden", n === 0);
+    clearFocusBtn.disabled = n === 0;
+  }
 
   const EXAM_SIZE = 60;
   const EXAM_WEIGHTS = {
@@ -46,11 +82,18 @@ const CATEGORY_META = {
 
   function buildOrder() {
     if (modeSelect.value === "exam") {
-      let ids = [];
+      const focus = loadFocus();
+      const focusIds = shuffle(Object.keys(focus).filter(id => getQuestion(id)));
+      const chosen = new Set(focusIds);
+      let ids = focusIds.slice();
       for (const [cat, weight] of Object.entries(EXAM_WEIGHTS)) {
-        const pool = QUESTIONS.filter(q => q.category === cat);
-        const n = Math.min(pool.length, Math.round(EXAM_SIZE * weight));
-        ids = ids.concat(shuffle(pool).slice(0, n).map(q => q.id));
+        const target = Math.round(EXAM_SIZE * weight);
+        const already = ids.filter(id => getQuestion(id).category === cat).length;
+        const pool = QUESTIONS.filter(q => q.category === cat && !chosen.has(q.id));
+        const n = Math.min(pool.length, Math.max(0, target - already));
+        const take = shuffle(pool).slice(0, n);
+        take.forEach(q => chosen.add(q.id));
+        ids = ids.concat(take.map(q => q.id));
       }
       state.order = shuffle(ids);
     } else {
@@ -85,6 +128,7 @@ const CATEGORY_META = {
 
   function render() {
     listEl.innerHTML = "";
+    const focus = loadFocus();
     state.order.forEach((id, idx) => {
       const q = getQuestion(id);
       const card = document.createElement("section");
@@ -96,7 +140,8 @@ const CATEGORY_META = {
       head.innerHTML =
         `<span class="badge qnum">Q${idx + 1}</span>` +
         `<span class="badge ${CATEGORY_META[q.category].badge}">${CATEGORY_META[q.category].label}</span>` +
-        (q.type === "multi" ? `<span class="badge multi">Select all that apply</span>` : "");
+        (q.type === "multi" ? `<span class="badge multi">Select all that apply</span>` : "") +
+        (focus[id] ? `<span class="badge focus" title="On your focus list — answer correctly in 2 mock exams to remove">Focus</span>` : "");
       card.appendChild(head);
 
       const qt = document.createElement("p");
@@ -180,6 +225,7 @@ const CATEGORY_META = {
     const pass = isFullyCorrect(q, selected);
 
     state.results[id] = { pass: pass, selected: Array.from(selected) };
+    recordOutcome(id, pass);
 
     card.querySelectorAll(".option").forEach(opt => {
       const i = opt.dataset.idx;
@@ -269,7 +315,13 @@ const CATEGORY_META = {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  clearFocusBtn.addEventListener("click", () => {
+    localStorage.removeItem(FOCUS_KEY);
+    updateFocusUI();
+  });
+
   buildOrder();
   updateModeUI();
+  updateFocusUI();
   render();
 })();

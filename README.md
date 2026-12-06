@@ -38,6 +38,7 @@ These are **original practice questions**, not actual exam content (which is pro
   - a source reference with a clickable **View source** link to the actual Salesforce/Trailhead documentation
 - **Randomized option order** — answer positions are shuffled so the correct answer isn't always in the same spot.
 - **Live progress bar and score**, with a final summary compared against the real exam's 72% passing mark.
+- **Focus list** — any question you answer incorrectly is added to a focus list (saved in your browser's `localStorage`). Every regenerated mock exam always includes your focus-list questions, and they're badged "Focus" on the card. A question leaves the list after you answer it correctly in 2 mock exams. Miss it again and the count resets. Use "Clear focus" to wipe the list.
 - Dark theme.
 
 ## Files
