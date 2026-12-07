@@ -8,7 +8,7 @@ Just open `index.html` in any modern browser (double-click it, or right-click â†
 
 ## What This Is
 
-- **187 practice questions** written from free, public Salesforce materials:
+- **195 practice questions** written from free, public Salesforce materials:
   - The official [Salesforce Certified Agentforce Specialist Exam Guide](https://help.salesforce.com/s/articleView?id=005298924&language=en_US&type=1)
   - Trailhead modules (Cert Prep: Agentforce Specialist, Prompt Builder, RAG/Data 360, Trust Layer, agent troubleshooting, deployment)
   - Salesforce Help and developer documentation
@@ -19,11 +19,11 @@ These are **original practice questions**, not actual exam content (which is pro
 
 | Exam Domain | Real Exam Weight | Questions Here |
 |---|---|---|
-| AI Agents | 35% | 34 |
-| Prompt Engineering | 20% | 33 |
+| AI Agents | 35% | 38 |
+| Prompt Engineering | 20% | 35 |
 | Data 360 Fundamentals | 20% | 30 |
 | Testing, Deployment & Maintenance | 10% | 31 |
-| Governance & Observability | 10% | 29 |
+| Governance & Observability | 10% | 31 |
 | Multi-Agent Orchestration | 5% | 30 |
 
 34 questions are multi-select ("Select all that apply") with 7â€“8 options and at least as many incorrect as correct options; the rest are single-answer.

@@ -456,5 +456,35 @@ QUESTIONS.push(
     explanation: "Feedback feeds a closed improvement loop: review flagged conversations, refine instructions and grounding, and add failures to test suites. It never modifies models, guardrails, or permissions automatically.",
     source: "Trailhead: Get Started with Agent Monitoring",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov30",
+    category: "governance-observability",
+    type: "single",
+    question: "Utterance analysis shows users repeatedly asking for something the agent can't handle. How does this support agent optimization?",
+    options: [
+      { text: "It reveals gaps to add topics, actions, or knowledge", correct: true, why: "Correct. Unmet requests point directly at optimization targets." },
+      { text: "It automatically rewrites the agent's instructions", correct: false, why: "Incorrect. Analysis informs changes; admins make them." },
+      { text: "It increases Flex Credits for heavier usage", correct: false, why: "Incorrect. Usage analysis doesn't change billing." },
+      { text: "It identifies which users need more training", correct: false, why: "Incorrect. The signal is about agent capability gaps." }
+    ],
+    explanation: "Utterance analysis surfaces what users ask for and what the agent couldn't handle, giving teams concrete targets for adding topics, actions, or grounding to optimize the agent.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
+  },
+  {
+    id: "gov31",
+    category: "governance-observability",
+    type: "single",
+    question: "Leadership wants the agent to resolve more cases next quarter. Which combination supports that goal?",
+    options: [
+      { text: "Analytics trends and utterance analysis guide improvements", correct: true, why: "Correct. Data-driven optimization improves resolution over time." },
+      { text: "Adding more guardrails to force resolutions", correct: false, why: "Incorrect. Guardrails constrain behavior; they don't improve it." },
+      { text: "Raising the passing threshold in Testing Center", correct: false, why: "Incorrect. Test thresholds don't change production outcomes." },
+      { text: "Deploying a second agent to split the workload", correct: false, why: "Incorrect. Splitting workload doesn't address capability gaps." }
+    ],
+    explanation: "Optimization is data-driven: analytics trends and utterance analysis reveal where the agent falls short, and teams refine topics, actions, and grounding to raise resolution rates.",
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   }
 );

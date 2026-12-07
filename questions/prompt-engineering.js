@@ -520,5 +520,35 @@ QUESTIONS.push(
     explanation: "Tone, persona, and style are controlled in the template's instructions. Merge fields supply data; they don't determine how the model writes.",
     source: "Trailhead: Craft an Effective Prompt Template",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/custom-service-agents-with-prompt-builder-and-agentforce/craft-an-effective-prompt-template"
+  },
+  {
+    id: "pe34",
+    category: "prompt-engineering",
+    type: "single",
+    question: "A healthcare org must ensure AI processing of patient data stays within Salesforce-managed boundaries. Which model access approach fits?",
+    options: [
+      { text: "Restrict the org to Salesforce-hosted models in the trust boundary", correct: true, why: "Correct. Hosted models keep processing inside the boundary." },
+      { text: "Allow any external model with a signed BAA", correct: false, why: "Incorrect. External models leave the managed boundary." },
+      { text: "Let users pick models from a dropdown at runtime", correct: false, why: "Incorrect. Model access is admin-governed, not user choice." },
+      { text: "Disable model logging so data never leaves", correct: false, why: "Incorrect. Logging settings don't control model access." }
+    ],
+    explanation: "Model access management lets admins control which LLMs are available. Keeping processing on Salesforce-hosted models inside the trust boundary satisfies strict data-residency requirements.",
+    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+  },
+  {
+    id: "pe35",
+    category: "prompt-engineering",
+    type: "single",
+    question: "Why would an org prevent specific models from being accessed by its Agentforce features?",
+    options: [
+      { text: "To keep sensitive data within approved trust boundaries", correct: true, why: "Correct. Model restrictions are a governance control." },
+      { text: "To reduce the number of features available to users", correct: false, why: "Incorrect. Feature availability isn't the goal." },
+      { text: "To lower Flex Credits by using smaller models", correct: false, why: "Incorrect. Cost isn't the purpose of access controls." },
+      { text: "To speed up response times on all channels", correct: false, why: "Incorrect. Latency isn't governed by model access." }
+    ],
+    explanation: "Preventing access to specific models is a governance control: compliance policies decide which models may process org data, enforced through org-level model availability settings.",
+    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
   }
 );

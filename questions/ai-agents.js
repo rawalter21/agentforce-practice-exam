@@ -529,5 +529,65 @@ QUESTIONS.push(
     explanation: "Agents classify requests and can coordinate across topics and subagents within a single conversation, so mixed billing and technical requests don't require admins to merge topics.",
     source: "Trailhead: Cert Prep - Review AI Agents",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
+  },
+  {
+    id: "aa35",
+    category: "ai-agents",
+    type: "single",
+    question: "What is hybrid reasoning in the context of Agentforce agents?",
+    options: [
+      { text: "Deterministic logic combined with LLM reasoning in one agent", correct: true, why: "Correct. Hybrid reasoning mixes fixed rules with model reasoning." },
+      { text: "Two different models answering in parallel and merging results", correct: false, why: "Incorrect. Hybrid reasoning isn't parallel model voting." },
+      { text: "Reasoning that runs only when the LLM is unsure of an answer", correct: false, why: "Incorrect. Deterministic rules always run, not only on uncertainty." },
+      { text: "A legacy mode that Agent Script has fully replaced", correct: false, why: "Incorrect. Agent Script enables hybrid reasoning; it didn't replace it." }
+    ],
+    explanation: "Hybrid reasoning combines Agent Script deterministic rules, which always run the same way, with natural-language LLM reasoning for flexible parts: predictable where it matters, adaptive elsewhere.",
+    source: "Agentforce documentation on Agent Script",
+    sourceUrl: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-script.html"
+  },
+  {
+    id: "aa36",
+    category: "ai-agents",
+    type: "single",
+    question: "Why use Agent Script rules for critical steps instead of relying only on natural-language instructions?",
+    options: [
+      { text: "Rules execute identically every time, deterministically", correct: true, why: "Correct. Rules guarantee repeatable behavior for critical steps." },
+      { text: "Rules remove the need for any topic classification", correct: false, why: "Incorrect. Classification still routes requests to topics." },
+      { text: "Rules guarantee the agent never produces errors", correct: false, why: "Incorrect. No mechanism guarantees zero errors." },
+      { text: "Rules reduce the agent's Flex Credit consumption", correct: false, why: "Incorrect. Rules don't change usage billing." }
+    ],
+    explanation: "Critical, repeatable steps belong in deterministic Agent Script rules while natural language handles flexible reasoning. That combination is the hybrid reasoning the exam tests.",
+    source: "Trailhead: Cert Prep - Review AI Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/review-ai-agents"
+  },
+  {
+    id: "aa37",
+    category: "ai-agents",
+    type: "single",
+    question: "A team has built and tested an agent in sandbox. What must happen for the agent to serve users on a channel like Experience Cloud or Slack?",
+    options: [
+      { text: "The agent is deployed, activated, and connected to the channel", correct: true, why: "Correct. Channel access needs deploy, activation, and connection." },
+      { text: "Activation alone publishes it to every channel automatically", correct: false, why: "Incorrect. Channels must be connected individually." },
+      { text: "Users install the agent individually on each device", correct: false, why: "Incorrect. Channel setup is administrative, not per-device." },
+      { text: "The channel purchases a separate license per agent", correct: false, why: "Incorrect. No per-channel agent license exists." }
+    ],
+    explanation: "An agent becomes available on a channel only after deployment, activation, and channel-specific connection/configuration. Agents never appear on every surface automatically.",
+    source: "Trailhead: Deploy an AI Agent with Agentforce",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-deployment-quick-look/deploy-an-ai-agent-with-agentforce"
+  },
+  {
+    id: "aa38",
+    category: "ai-agents",
+    type: "single",
+    question: "A company wants one agent to serve customers on its Experience Cloud site and help employees in Slack. What is the recommended approach?",
+    options: [
+      { text: "Connect the single agent to both channels", correct: true, why: "Correct. One agent can serve multiple channels." },
+      { text: "Build two separate agents, one per channel", correct: false, why: "Incorrect. Duplicating agents adds maintenance and drift." },
+      { text: "Use the Agent API only for the Slack side", correct: false, why: "Incorrect. Slack is a supported native channel." },
+      { text: "Forward conversations between the two channels", correct: false, why: "Incorrect. Forwarding isn't a channel connection method." }
+    ],
+    explanation: "A single agent can be connected to multiple channels such as digital experience, Slack, email, and voice. Building separate agents per channel creates duplication and inconsistency.",
+    source: "Salesforce: How Agentforce Works",
+    sourceUrl: "https://www.salesforce.com/agentforce/how-it-works/"
   }
 );
