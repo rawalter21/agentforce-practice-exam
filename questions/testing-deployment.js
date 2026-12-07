@@ -169,8 +169,8 @@ QUESTIONS.push(
       { text: "A/B testing two LLM providers in production simultaneously", correct: false, why: "Incorrect. Not a recommended deployment practice." }
     ],
     explanation: "Release path: sandbox testing (Testing Center) → UAT with initial users → production migration via standard deployment tools.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (UAT guidance)",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Trailhead: Trust Your Agents",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-agent-testing/trust-your-agents"
   },
   {
     id: "tdm12",
@@ -281,8 +281,8 @@ QUESTIONS.push(
       { text: "In the Trailhead playground only", correct: false, why: "Incorrect. Playgrounds are for learning, not enterprise lifecycles." }
     ],
     explanation: "Sandbox support for Agentforce and Data 360 is generally available, enabling secure pre-production testing of the full AI and data lifecycle.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement; Trailhead: Understanding Trust in Agentforce Testing Methods",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Agentforce Testing Center documentation",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=testing_center_overview.htm"
   },
   {
     id: "tdm19",

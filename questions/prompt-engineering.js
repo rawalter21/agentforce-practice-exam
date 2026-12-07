@@ -78,8 +78,8 @@ QUESTIONS.push(
       { text: "Write instructions as one dense paragraph without section separators", correct: false, why: "Incorrect. Guidance recommends structure and separators like ### for readability." }
     ],
     explanation: "Strong, explicit guardrail language, length limits, examples, section separators (###), and null-safe defaults are best practices. Ambiguous softening words and implied rules are anti-patterns.",
-    source: "Trailhead: Customizing Agentforce SDR (guardrail language); Agent Behavior Troubleshooting in Agentforce",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agentforce-sdr-setup-and-customization/customize-agentforce-sdr"
+    source: "Prompt Builder Whitepaper",
+    sourceUrl: "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/PDF/agentforce-prompt-builder-whitepaper.pdf"
   },
   {
     id: "pe6",
@@ -255,8 +255,8 @@ QUESTIONS.push(
       { text: "Disable the Einstein Trust Layer so model selection is unrestricted", correct: false, why: "Incorrect. The Trust Layer provides protections — disabling it would weaken policy." }
     ],
     explanation: "Model access management is an exam objective: admins control which LLMs the org can use (including choosing Salesforce-hosted models inside the trust boundary vs external providers).",
-    source: "Trailhead: Cert Prep: Agentforce Specialist — Study Up on Prompt Engineering",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+    source: "Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
   },
   {
     id: "pe17",
@@ -424,8 +424,8 @@ QUESTIONS.push(
       { text: "When no-code template versioning is the top priority", correct: false, why: "Incorrect. Versioning favors Prompt Builder over raw API calls." }
     ],
     explanation: "Prompt Builder targets no-code, grounded, permission-aware templates; the Models API is for developers who need programmatic model access from custom code.",
-    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+    source: "Salesforce Help: Prompt Builder concepts",
+    sourceUrl: "https://help.salesforce.com/s/articleView?id=sf.prompt_builder_concepts.htm"
   },
   {
     id: "pe28",
@@ -533,8 +533,8 @@ QUESTIONS.push(
       { text: "Disable model logging so data never leaves", correct: false, why: "Incorrect. Logging settings don't control model access." }
     ],
     explanation: "Model access management lets admins control which LLMs are available. Keeping processing on Salesforce-hosted models inside the trust boundary satisfies strict data-residency requirements.",
-    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+    source: "Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
   },
   {
     id: "pe35",
@@ -548,7 +548,7 @@ QUESTIONS.push(
       { text: "To speed up response times on all channels", correct: false, why: "Incorrect. Latency isn't governed by model access." }
     ],
     explanation: "Preventing access to specific models is a governance control: compliance policies decide which models may process org data, enforced through org-level model availability settings.",
-    source: "Trailhead: Cert Prep - Study Up on Prompt Engineering",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/study-up-on-prompt-engineering"
+    source: "Trailhead: Meet the Einstein Trust Layer",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer"
   }
 );

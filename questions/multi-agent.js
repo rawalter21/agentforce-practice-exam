@@ -27,8 +27,8 @@ QUESTIONS.push(
       { text: "When the task requires fine-tuning a model", correct: false, why: "Incorrect. Neither protocol involves model fine-tuning." }
     ],
     explanation: "Multi-agent orchestration rule of thumb: use MCP to connect tools and data; use A2A when you need to delegate to another reasoning agent — including third-party or cross-org agents.",
-    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma3",
@@ -312,8 +312,8 @@ QUESTIONS.push(
       { text: "It is only usable by Salesforce employees", correct: false, why: "Incorrect. It's a customer/developer-facing API." }
     ],
     explanation: "Integration toolbox: Agent API = programmatic agent invocation from external apps; MCP = tools/data; A2A = agent-to-agent delegation.",
-    source: "Trailhead: Cert Prep: Agentforce Specialist — Explore Multi-Agent Interoperability",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   },
   {
     id: "ma21",
@@ -462,7 +462,7 @@ QUESTIONS.push(
       { text: "The subagent with the most actions always wins", correct: false, why: "Incorrect. Action count doesn't determine routing." }
     ],
     explanation: "The orchestrating agent reasons over subagent descriptions and instructions to delegate work, which is why distinct, clear descriptions matter for correct routing.",
-    source: "Trailhead: Cert Prep - Explore Multi-Agent Interoperability",
-    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/cert-prep-agentforce-specialist/explore-multi-agent-interoperability"
+    source: "Salesforce: Agentforce Interoperability Guide",
+    sourceUrl: "https://www.salesforce.com/agentforce/resources/interoperability-guide"
   }
 );

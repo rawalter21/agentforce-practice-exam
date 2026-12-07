@@ -121,8 +121,8 @@ QUESTIONS.push(
       { text: "Testing Center run history", correct: false, why: "Incorrect. Test runs don't consume Flex Credits and aren't cost reports." }
     ],
     explanation: "Quality vs cost: Utterance Analysis = 'are we handling what users ask'; Digital Wallet = 'what is agent usage costing (Flex Credits)'.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (Digital Wallet); AI-201 observability guidance",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov9",
@@ -136,8 +136,8 @@ QUESTIONS.push(
       { text: "Feedback deletes low-scoring conversations automatically", correct: false, why: "Incorrect. Feedback is recorded for analysis, not deletion." }
     ],
     explanation: "Closed loop: sandbox audit/feedback data enables testing-observing-improving iterations — the same data sources power both Testing Center evaluation and production monitoring.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (monitoring and observability)",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov10",
@@ -244,8 +244,8 @@ QUESTIONS.push(
       { text: "Marketing Cloud", correct: false, why: "Incorrect. Unrelated product." }
     ],
     explanation: "Agentforce Analytics and Utterance Analysis are natively built on Data 360 — consistent with audit trails, feedback, and monitoring all flowing into Data 360.",
-    source: "Salesforce Press Release: Agentforce Testing Center Announcement (observability built natively on Data Cloud/Data 360)",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov17",
@@ -274,8 +274,8 @@ QUESTIONS.push(
       { text: "Field History Tracking", correct: false, why: "Incorrect. It monitors record field changes, unrelated to utterances." }
     ],
     explanation: "Quality vs cost: Utterance Analysis answers 'what are users asking and are we handling it'; Digital Wallet answers 'what is it costing'.",
-    source: "AI-201 testing/observability overview; Salesforce press release: Agentforce Analytics and Utterance Analysis",
-    sourceUrl: "https://www.salesforce.com/news/press-releases/2024-11-20/agentforce-testing-center-announcement/"
+    source: "Trailhead: Get Started with Agent Monitoring",
+    sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
   {
     id: "gov19",
