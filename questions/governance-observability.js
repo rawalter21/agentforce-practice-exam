@@ -98,14 +98,14 @@ QUESTIONS.push(
     id: "gov7",
     category: "governance-observability",
     type: "single",
-    question: "Which metric would tell you whether the agent is following its configured instructions during real conversations?",
+    question: "A compliance officer suspects the agent isn't always following the instructions configured in its topics during live conversations, even though cases still get resolved. Which metric confirms whether the agent behaves as configured?",
     options: [
-      { text: "Instruction adherence rate, a Trust-category metric from Trust Layer scores", correct: true, why: "Correct. It measures whether the agent sticks to configured instructions." },
-      { text: "Unique session count", correct: false, why: "Incorrect. That's a usage metric." },
-      { text: "Knowledge retrieval score", correct: false, why: "Incorrect. That measures RAG retrieval quality, not adherence." },
-      { text: "Error rate", correct: false, why: "Incorrect. That measures technical health, not adherence." }
+      { text: "Instruction adherence rate from Trust Layer scores", correct: true, why: "Correct. Adherence measures whether responses follow configured instructions." },
+      { text: "Case resolution rate from session analytics", correct: false, why: "Incorrect. Resolution measures outcomes, not instruction following." },
+      { text: "Knowledge retrieval score from search quality", correct: false, why: "Incorrect. Retrieval scores measure grounding quality, not adherence." },
+      { text: "Escalation rate from conversation handoffs", correct: false, why: "Incorrect. Escalation counts handoffs, not adherence to instructions." }
     ],
-    explanation: "Trust metrics (instruction adherence, toxicity scores) come from Trust Layer scoring and answer 'is the agent behaving as configured?'",
+    explanation: "Trust-category metrics such as instruction adherence, derived from Trust Layer scoring, answer 'is the agent behaving as configured?' Outcome metrics like resolution rate can look healthy even when the agent ignores its instructions.",
     source: "Trailhead: Get Started with Agent Monitoring (Trust category; Trust Layer scores data source)",
     sourceUrl: "https://trailhead.salesforce.com/content/learn/modules/agent-analytics-and-monitoring/get-started-with-agent-monitoring"
   },
